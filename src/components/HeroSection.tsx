@@ -1,27 +1,31 @@
 import { useRef } from 'react';
 import { Disc3, Droplets, MapPin, Store } from 'lucide-react';
 import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { GlassSafe } from '@/components/GlassErrorBoundary';
+import { Reveal } from '@/components/Reveal';
 import { useHeroParallax } from '@/hooks/useHeroParallax';
 import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
 import { WhatsAppIcon } from '@/components/Icons';
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
+const GRAIN_DATA_URI =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
+
 interface HeroSectionProps {
   copy: SiteCopy;
   canUseWebGLGlass: boolean;
-  canPlayAmbientVideo: boolean;
   enableParallax: boolean;
 }
 
 export function HeroSection({
   copy,
   canUseWebGLGlass,
-  canPlayAmbientVideo,
   enableParallax,
 }: HeroSectionProps) {
-  const bgRef = useRef<HTMLDivElement>(null);
-  useHeroParallax(bgRef, enableParallax);
+  const photoFrameRef = useRef<HTMLDivElement>(null);
+  useHeroParallax(photoFrameRef, enableParallax);
 
   const whatsappUrl = buildWhatsAppUrl(copy.hero.primaryWhatsappMsg);
   const proofIcons = [Disc3, Droplets, Store];
@@ -29,65 +33,74 @@ export function HeroSection({
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-olive-night pt-24 pb-12 text-linen sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
+      className="relative overflow-hidden bg-[#11160F] pt-24 pb-14 text-linen sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
-      {/* Ambient Hero backdrop: seamless 60fps loop video (auto-disabled on reduced-motion / Save-Data / slow network) + static photo fallback */}
+      {/* Pure CSS textured dark olive background (#11160F) + slow organic breathing amber halos (zero video, zero text) */}
       <div
-        ref={bgRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {canPlayAmbientVideo ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={asset('assets/images/hero_background_real.jpg')}
-            className="h-full w-full object-cover opacity-40"
-          >
-            <source src={asset('assets/motion/hero-loop.webm')} type="video/webm" />
-            <source src={asset('assets/motion/hero-loop.mp4')} type="video/mp4" />
-          </video>
-        ) : (
-          <div
-            className="h-full w-full bg-cover bg-center opacity-30"
-            style={{
-              backgroundImage: `url('${asset('assets/images/hero-background.jpg')}'), url('${asset('assets/images/hero_background_real.jpg')}')`,
-            }}
-          />
-        )}
+        <div
+          className="hero-halo-primary absolute -top-24 right-[8%] h-[560px] w-[560px] rounded-full sm:h-[680px] sm:w-[680px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(216, 172, 82, 0.22) 0%, rgba(184, 138, 46, 0.08) 42%, rgba(17, 22, 15, 0) 72%)',
+          }}
+        />
+        <div
+          className="hero-halo-secondary absolute bottom-[-140px] left-[-100px] h-[520px] w-[520px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(184, 138, 46, 0.14) 0%, rgba(45, 62, 41, 0.16) 45%, rgba(17, 22, 15, 0) 74%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.045]"
+          style={{ backgroundImage: GRAIN_DATA_URI }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#11160F] to-transparent" />
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-olive-night/80 via-olive-night/68 to-olive-night"
-      />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        {/* Asymmetric 12-column editorial hero */}
+        {/* Asymmetric 12-column editorial Hero */}
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Copy & CTAs */}
           <div className="min-w-0 lg:col-span-7">
-            <p className="tracking-eyebrow text-eyebrow mb-4 font-sans font-semibold uppercase text-gold-light">
-              {copy.hero.eyebrow}
-            </p>
+            <Reveal staggerIndex={0}>
+              <p className="tracking-eyebrow text-eyebrow mb-4 font-sans font-semibold uppercase text-gold-light">
+                {copy.hero.eyebrow}
+              </p>
 
-            <h1 className="font-display text-hero font-semibold text-linen">
-              {copy.hero.title}
-            </h1>
+              <h1 className="font-display text-hero font-semibold text-linen">
+                {copy.hero.title}
+              </h1>
 
-            <p className="mt-3 font-display text-h3 font-normal text-linen/90">
-              {copy.hero.titleDeck}
-            </p>
+              <p className="mt-3 font-display text-h3 font-normal text-linen/92">
+                {copy.hero.titleDeck}
+              </p>
 
-            <p className="mt-5 max-w-[58ch] text-lead text-linen/80">
-              {copy.hero.subtitle}
-            </p>
+              <p className="mt-5 max-w-[56ch] text-lead text-linen/82">
+                {copy.hero.subtitle}
+              </p>
+            </Reveal>
 
-            {/* Primary WhatsApp CTA (Official GlassButton tinted gold, with CSS glass fallback) + Secondary Maps CTA */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              {canUseWebGLGlass ? (
+            {/* Primary WhatsApp CTA (Official GlassButton + CSS fallback) + Secondary Maps CTA */}
+            <Reveal staggerIndex={1} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <GlassSafe
+                enabled={canUseWebGLGlass}
+                fallback={
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-gold-light/40 bg-gold/95 px-5 text-center text-sm font-semibold text-ink backdrop-blur-md transition-colors duration-300 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto sm:px-7"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span className="sm:hidden">{copy.hero.primaryCtaShort}</span>
+                    <span className="hidden sm:inline">{copy.hero.primaryCta}</span>
+                  </a>
+                }
+              >
                 <GlassButton
                   asChild
                   material="tinted"
@@ -102,56 +115,87 @@ export function HeroSection({
                     <span className="hidden sm:inline">{copy.hero.primaryCta}</span>
                   </a>
                 </GlassButton>
-              ) : (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-gold-light/40 bg-gold/95 px-6 text-center text-sm font-semibold text-ink backdrop-blur-md transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-7"
-                >
-                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                  <span className="sm:hidden">{copy.hero.primaryCtaShort}</span>
-                  <span className="hidden sm:inline">{copy.hero.primaryCta}</span>
-                </a>
-              )}
+              </GlassSafe>
 
               <a
                 href={BUSINESS.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-linen/35 bg-olive-deep/65 px-6 text-center text-sm font-medium text-linen backdrop-blur-sm transition-colors duration-200 hover:border-gold-light hover:bg-olive-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-linen/30 bg-olive-deep/55 px-6 text-center text-sm font-medium text-linen backdrop-blur-md transition-colors duration-300 hover:border-gold-light hover:bg-olive-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 <MapPin className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.6} aria-hidden="true" />
                 <span>{copy.hero.secondaryCta}</span>
               </a>
-            </div>
+            </Reveal>
           </div>
 
-          {/* Authentic Bottling Photograph Frame */}
+          {/* Real Bottles Showcase: refined editorial frame, soft golden back-glow, gentle scroll float & liquid-glass badge */}
           <div className="lg:col-span-5">
-            <figure className="mx-auto max-w-md lg:ms-auto lg:me-0">
-              <div className="relative overflow-hidden rounded-[var(--radius-frame)] border border-linen/15 bg-olive-deep shadow-[var(--shadow-photo)]">
-                <img
-                  src={asset('assets/images/hero_background_real.jpg')}
-                  alt={copy.hero.photoCaption}
-                  className="aspect-[4/5] w-full object-cover object-center"
-                  loading="eager"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-olive-night/90 via-olive-night/35 to-transparent px-5 pt-12 pb-4">
-                  <span className="inline-block border-s-2 border-gold ps-3 text-xs font-semibold tracking-wide text-gold-light uppercase">
-                    {copy.hero.photoBadge}
-                  </span>
-                </div>
+            <Reveal staggerIndex={2}>
+              <div ref={photoFrameRef} className="will-change-transform">
+                <figure className="relative mx-auto max-w-[335px] sm:max-w-[385px] lg:ms-auto lg:me-0 lg:max-w-[405px]">
+                  {/* Soft warm golden back-glow behind the bottles */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-6 rounded-[40px] blur-3xl"
+                    style={{
+                      background:
+                        'radial-gradient(circle at 50% 45%, rgba(216, 172, 82, 0.24) 0%, rgba(184, 138, 46, 0.08) 50%, transparent 78%)',
+                    }}
+                  />
+
+                  <div className="relative overflow-hidden rounded-[26px] border border-gold-light/25 bg-[#151c13] p-1.5 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.72)]">
+                    <div className="relative overflow-hidden rounded-[21px]">
+                      <img
+                        src={asset('assets/images/hero_background_real.jpg')}
+                        alt={copy.hero.photoCaption}
+                        className="aspect-[4/5] w-full object-cover object-center"
+                        loading="eager"
+                      />
+                      {/* Soft bottom vignette for natural editorial integration */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11160F]/82 via-transparent to-[#11160F]/15"
+                      />
+
+                      {/* Semi-transparent liquid-glass floating badge */}
+                      <div className="dark absolute inset-x-3.5 bottom-3.5">
+                        <GlassSafe
+                          enabled={canUseWebGLGlass}
+                          fallback={
+                            <div className="flex items-center gap-2.5 rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen backdrop-blur-md">
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-light" aria-hidden="true" />
+                              <span>{copy.hero.photoBadge}</span>
+                            </div>
+                          }
+                        >
+                          <GlassCard
+                            surface="frosted"
+                            tintAmount="clear"
+                            tintColor="#11160f8f"
+                            className="rounded-full border border-linen/20 px-4 py-2.5"
+                          >
+                            <div className="flex items-center gap-2.5 text-xs font-semibold text-linen">
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-light" aria-hidden="true" />
+                              <span>{copy.hero.photoBadge}</span>
+                            </div>
+                          </GlassCard>
+                        </GlassSafe>
+                      </div>
+                    </div>
+                  </div>
+
+                  <figcaption className="mt-3.5 text-center text-xs leading-relaxed text-linen/70 lg:text-start">
+                    {copy.hero.photoCaption}
+                  </figcaption>
+                </figure>
               </div>
-              <figcaption className="mt-3 text-xs leading-relaxed text-linen/70">
-                {copy.hero.photoCaption}
-              </figcaption>
-            </figure>
+            </Reveal>
           </div>
         </div>
 
         {/* 3 Factual Proofs Bar */}
-        <div className="mt-12 border-t border-linen/15 pt-7 lg:mt-16">
+        <Reveal staggerIndex={3} className="mt-12 border-t border-linen/15 pt-7 lg:mt-16">
           <ul className="grid gap-5 sm:grid-cols-3 sm:gap-6">
             {copy.hero.proofs.map((proof, idx) => {
               const Icon = proofIcons[idx];
@@ -160,7 +204,7 @@ export function HeroSection({
                   key={proof}
                   className="flex items-center gap-3.5 text-sm font-medium text-linen/90"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-linen/15 bg-olive-deep text-gold-light">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-linen/15 bg-olive-deep/75 text-gold-light">
                     <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <span>{proof}</span>
@@ -168,7 +212,7 @@ export function HeroSection({
               );
             })}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

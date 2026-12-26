@@ -1,8 +1,9 @@
 import { useEffect, type RefObject } from 'react';
 
 /**
- * Subtle GPU-accelerated vertical parallax (`translate3d`) for the Hero backdrop.
- * Automatically disabled on mobile (< 1024px) and under `prefers-reduced-motion: reduce`.
+ * Gentle, organic GPU-accelerated floating parallax (`translate3d` only, no sudden zoom)
+ * for the Hero bottles showcase. Automatically disabled on mobile (< 1024px)
+ * and under `prefers-reduced-motion: reduce`.
  */
 export function useHeroParallax(
   targetRef: RefObject<HTMLElement | null>,
@@ -13,21 +14,21 @@ export function useHeroParallax(
     if (!el) return;
 
     if (!enabled) {
-      el.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      el.style.transform = 'translate3d(0, 0, 0)';
       return;
     }
 
     let rafId = 0;
-    const maxOffset = 28;
+    const maxOffset = -22;
 
     const update = () => {
       rafId = 0;
       const scrollY = window.scrollY;
-      const limit = Math.max(window.innerHeight, 600);
+      const limit = Math.max(window.innerHeight, 640);
       if (scrollY <= limit) {
         const progress = Math.min(Math.max(scrollY / limit, 0), 1);
         const offset = Math.round(progress * maxOffset * 100) / 100;
-        el.style.transform = `translate3d(0, ${offset}px, 0) scale(1.06)`;
+        el.style.transform = `translate3d(0, ${offset}px, 0)`;
       }
     };
 

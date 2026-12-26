@@ -86,25 +86,17 @@ function detectWebGL2AndGpu(): boolean {
   }
 }
 
+/**
+ * Always initializes to SSR-safe defaults (`canUseWebGLGlass: false`, `canPlayAmbientVideo: false`)
+ * so server-rendered HTML hydrates with zero React mismatches, then enables WebGL2 liquid-glass
+ * and ambient video strictly inside `useEffect` on capable clients.
+ */
 export function useGlassCapability(): GlassCapability {
-  const [state, setState] = useState<GlassCapability>(() => {
-    if (typeof window === 'undefined') {
-      return {
-        canUseWebGLGlass: false,
-        canPlayAmbientVideo: false,
-        prefersReducedMotion: false,
-        isDesktop: true,
-      };
-    }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const slowConn = isSlowOrSaveDataConnection();
-    const desktop = window.innerWidth >= 1024;
-    return {
-      canUseWebGLGlass: !reduced && detectWebGL2AndGpu(),
-      canPlayAmbientVideo: !reduced && !slowConn,
-      prefersReducedMotion: reduced,
-      isDesktop: desktop,
-    };
+  const [state, setState] = useState<GlassCapability>({
+    canUseWebGLGlass: false,
+    canPlayAmbientVideo: false,
+    prefersReducedMotion: false,
+    isDesktop: true,
   });
 
   useEffect(() => {

@@ -1,5 +1,7 @@
 import { type FormEvent, useState } from 'react';
-import { CheckCircle2, Clock, ExternalLink, MapPin, Phone, Send, Share2 } from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, MapPin, Phone, Share2 } from 'lucide-react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/Icons';
@@ -8,29 +10,36 @@ const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePa
 
 interface ContactSectionProps {
   copy: SiteCopy;
+  canUseWebGLGlass: boolean;
 }
 
-export function ContactSection({ copy }: ContactSectionProps) {
+export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) {
   const [name, setName] = useState('');
-  const [contactValue, setContactValue] = useState('');
+  const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    const formatted = [
+      copy.brandName,
+      `Nom : ${name.trim()}`,
+      `Téléphone : ${phone.trim()}`,
+      `Demande : ${message.trim()}`,
+    ].join('\n');
+    const url = buildWhatsAppUrl(formatted);
+    setLastWhatsappUrl(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
-
-  const composedWhatsappMessage = `${copy.contact.whatsappDirectMsg}\n\n${name ? `${name} (${contactValue}): ` : ''}${message}`;
 
   return (
     <section
       id="contact"
-      className="bg-olive-night pt-[var(--spacing-section)] pb-14 text-linen md:pb-28"
+      className="bg-olive-night pt-[var(--spacing-section)] pb-28 text-linen md:pb-14"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Conversion Header */}
-        <Reveal className="grid gap-6 border-b border-hairline-dark pb-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <Reveal staggerIndex={0} className="grid gap-6 border-b border-hairline-dark pb-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
             <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-light">
               {copy.contact.eyebrow}
@@ -48,29 +57,48 @@ export function ContactSection({ copy }: ContactSectionProps) {
               href={buildWhatsAppUrl(copy.contact.whatsappDirectMsg)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <span>{copy.contact.whatsappDirectCta}</span>
             </a>
 
-            <a
-              href={BUSINESS.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-linen/30 bg-olive-deep px-5 py-3 text-sm font-medium text-linen transition-colors duration-200 hover:border-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            <GlassSafe
+              enabled={canUseWebGLGlass}
+              fallback={
+                <a
+                  href={BUSINESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-linen/30 bg-olive-deep/80 px-5 py-3 text-sm font-medium text-linen backdrop-blur-md transition-colors duration-200 hover:border-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <MapPin className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.6} aria-hidden="true" />
+                  <span>{copy.contact.mapsDirectCta}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-75" strokeWidth={1.6} aria-hidden="true" />
+                </a>
+              }
             >
-              <MapPin className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.6} aria-hidden="true" />
-              <span>{copy.contact.mapsDirectCta}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-75" strokeWidth={1.6} aria-hidden="true" />
-            </a>
+              <GlassButton
+                asChild
+                material="tinted"
+                size="lg"
+                tempo="quick"
+                icon={<MapPin className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.6} />}
+                iconPosition="start"
+                className="border border-linen/25 bg-olive-deep text-sm text-linen hover:border-gold-light"
+              >
+                <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.contact.mapsDirectCta}
+                </a>
+              </GlassButton>
+            </GlassSafe>
           </div>
         </Reveal>
 
-        {/* Main Contact Grid: Direct Info + Map (left) / Secondary Short Form (right) */}
-        <Reveal delayMs={90} className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Left: Direct Details (always horizontal flexbox, 16px icon gap, 24px item spacing) + Map */}
-          <div className="space-y-8 lg:col-span-6">
+        {/* Main Contact Grid: Direct Details + Dark Google Maps Embed (left) / Live WhatsApp Form (right) */}
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
+          {/* Left: Horizontal contact details + dark-styled Google Maps Embed */}
+          <Reveal staggerIndex={1} className="space-y-8 lg:col-span-6">
             <ul className="space-y-6">
               {/* Horaires */}
               <li className="flex items-center gap-4">
@@ -88,7 +116,7 @@ export function ContactSection({ copy }: ContactSectionProps) {
                 </div>
               </li>
 
-              {/* Téléphone */}
+              {/* Téléphone cliquable */}
               <li className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-linen/15 bg-olive-deep text-gold-light">
                   <Phone className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -108,7 +136,7 @@ export function ContactSection({ copy }: ContactSectionProps) {
                 </div>
               </li>
 
-              {/* Adresse (clickable Google Maps in gold accent) */}
+              {/* Adresse exacte (lien Google Maps doré) */}
               <li className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-linen/15 bg-olive-deep text-gold-light">
                   <MapPin className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -129,7 +157,7 @@ export function ContactSection({ copy }: ContactSectionProps) {
                 </div>
               </li>
 
-              {/* Réseaux sociaux (generic Share2 icon on left; IG + FB + @huilerie_hennane on one horizontal line) */}
+              {/* Réseaux sociaux alignés sur une seule ligne */}
               <li className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-linen/15 bg-olive-deep text-gold-light">
                   <Share2 className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -172,135 +200,136 @@ export function ContactSection({ copy }: ContactSectionProps) {
               </li>
             </ul>
 
-            {/* Interactive Map (Sabra, Tlemcen) + direct Google Maps pin bar */}
-            <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep">
-              <iframe
-                title={copy.contact.addressValue}
-                src={BUSINESS.mapsEmbedUrl}
-                className="aspect-[16/10] w-full border-0"
-                loading="lazy"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline-dark px-4 py-3 text-xs">
-                <span className="text-linen/75">{copy.contact.addressValue}</span>
-                <a
-                  href={BUSINESS.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-gold-light transition-colors hover:text-linen"
+            {/* Official Google Maps Embed pinned to exact Huilerie Hennane coordinates (34.82576, -1.5267117) with dark CSS filter */}
+            <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep shadow-[var(--shadow-photo)]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#151d13]">
+                <iframe
+                  title={copy.contact.addressValue}
+                  src={BUSINESS.mapsEmbedUrl}
+                  className="h-full w-full border-0 [filter:invert(90%)_hue-rotate(175deg)_saturate(0.55)_brightness(0.9)_contrast(0.95)]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline-dark px-4 py-3.5 text-xs">
+                <span className="font-medium text-linen/85">{copy.contact.addressValue}</span>
+                <GlassSafe
+                  enabled={canUseWebGLGlass}
+                  fallback={
+                    <a
+                      href={BUSINESS.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 text-xs font-semibold text-ink transition-colors hover:bg-gold-light"
+                    >
+                      <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+                      <span>{copy.contact.mapsDirectCta}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+                    </a>
+                  }
                 >
-                  <span>{copy.contact.mapsDirectCta}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                </a>
+                  <GlassButton
+                    asChild
+                    material="tinted"
+                    size="md"
+                    tempo="quick"
+                    icon={<MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />}
+                    iconPosition="start"
+                    className="bg-gold px-4 text-xs text-ink hover:bg-gold-light"
+                  >
+                    <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer">
+                      {copy.contact.mapsDirectCta}
+                    </a>
+                  </GlassButton>
+                </GlassSafe>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right: Short Secondary Contact Form */}
-          <div className="rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep p-6 sm:p-8 lg:col-span-6">
+          {/* Right: Live WhatsApp-connected Contact Form (zero dead form) */}
+          <Reveal staggerIndex={2} className="rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep p-6 sm:p-8 lg:col-span-6">
             <h3 className="font-display text-h3 font-semibold text-linen">
               {copy.contact.formTitle}
             </h3>
             <p className="mt-2 text-sm text-linen/75">{copy.contact.formSubtitle}</p>
 
-            {submitted ? (
-              <div className="mt-6 rounded-[var(--radius-frame)] border border-gold/40 bg-olive-night/70 p-6">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-gold-light"
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h4 className="font-display text-lg font-semibold text-linen">
-                      {copy.contact.successTitle}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-linen/80">
-                      {copy.contact.successBody}
-                    </p>
+            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+              <div>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-linen/90">
+                  {copy.contact.nameLabel}
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={copy.contact.namePlaceholder}
+                  className="mt-2 block min-h-11 w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-2.5 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-phone" className="block text-sm font-medium text-linen/90">
+                  {copy.contact.contactFieldLabel}
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder={copy.contact.contactFieldPlaceholder}
+                  className="mt-2 block min-h-11 w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-2.5 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-medium text-linen/90">
+                  {copy.contact.messageLabel}
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={copy.contact.messagePlaceholder}
+                  className="mt-2 block w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-3 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>{copy.contact.submitLabel}</span>
+              </button>
+            </form>
+
+            {lastWhatsappUrl && (
+              <div className="mt-5 rounded-[var(--radius-frame)] border border-gold/40 bg-olive-night/80 p-4">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                  <div className="text-xs leading-relaxed text-linen/85">
+                    <p className="font-semibold text-linen">{copy.contact.successTitle}</p>
+                    <p className="mt-1">{copy.contact.successBody}</p>
+                    <a
+                      href={lastWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 font-semibold text-gold-light underline underline-offset-4 hover:text-linen"
+                    >
+                      <WhatsAppIcon className="h-3.5 w-3.5" />
+                      <span>{copy.contact.successWhatsappCta}</span>
+                    </a>
                   </div>
                 </div>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={buildWhatsAppUrl(composedWhatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-colors hover:bg-gold-light"
-                  >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <span>{copy.contact.successWhatsappCta}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setContactValue('');
-                      setMessage('');
-                    }}
-                    className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-linen/25 px-4 text-sm font-medium text-linen/85 transition-colors hover:bg-linen/10"
-                  >
-                    OK
-                  </button>
-                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-                <div>
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-linen/90">
-                    {copy.contact.nameLabel}
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder={copy.contact.namePlaceholder}
-                    className="mt-2 block min-h-11 w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-2.5 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-coord" className="block text-sm font-medium text-linen/90">
-                    {copy.contact.contactFieldLabel}
-                  </label>
-                  <input
-                    id="contact-coord"
-                    type="text"
-                    required
-                    value={contactValue}
-                    onChange={(e) => setContactValue(e.target.value)}
-                    placeholder={copy.contact.contactFieldPlaceholder}
-                    className="mt-2 block min-h-11 w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-2.5 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-linen/90">
-                    {copy.contact.messageLabel}
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder={copy.contact.messagePlaceholder}
-                    className="mt-2 block w-full rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-night/80 px-4 py-3 text-sm text-linen placeholder:text-linen/45 focus:border-gold-light focus:outline-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-gold bg-transparent px-6 py-3 text-sm font-semibold text-gold-light transition-colors duration-200 hover:bg-gold hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                >
-                  <span>{copy.contact.submitLabel}</span>
-                  <Send className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                </button>
-              </form>
             )}
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         {/* Clean Editorial Footer */}
         <footer className="mt-16 border-t border-hairline-dark pt-10">
@@ -320,8 +349,17 @@ export function ContactSection({ copy }: ContactSectionProps) {
             </div>
 
             <div className="text-xs text-linen/65 sm:text-end">
-              <p>{copy.footer.location}</p>
-              <p className="mt-1">{copy.footer.copyright}</p>
+              <p>
+                <a
+                  href={BUSINESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-light/90 underline decoration-gold-light/40 underline-offset-4 transition-colors hover:text-linen"
+                >
+                  {copy.footer.location}
+                </a>
+              </p>
+              <p className="mt-1.5">{copy.footer.copyright}</p>
             </div>
           </div>
         </footer>

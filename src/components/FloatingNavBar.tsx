@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useState } from 'react';
 import { BookOpen, Disc3, HelpCircle, MapPin, Package } from 'lucide-react';
 import { GlassTabBar } from '@/components/liquid-glass/glass-tab-bar';
+import { GlassSafe } from '@/components/GlassErrorBoundary';
 import type { SiteCopy } from '@/data/content';
 
 type SectionId = 'procede' | 'offres' | 'histoire' | 'faq' | 'contact';
@@ -12,18 +13,12 @@ interface FloatingNavBarProps {
 
 const SECTION_IDS: readonly SectionId[] = ['procede', 'offres', 'histoire', 'faq', 'contact'];
 
+/**
+ * Mobile-only floating bottom GlassTabBar (`< 768px`).
+ * Strictly hidden on Desktop (`md:hidden`) to prevent double navigation.
+ */
 export function FloatingNavBar({ copy, canUseWebGLGlass }: FloatingNavBarProps) {
   const [active, setActive] = useState<SectionId>('procede');
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 240);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -41,7 +36,7 @@ export function FloatingNavBar({ copy, canUseWebGLGlass }: FloatingNavBarProps) 
           setActive(intersecting[0].target.id as SectionId);
         }
       },
-      { rootMargin: '-30% 0px -50% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -64,21 +59,39 @@ export function FloatingNavBar({ copy, canUseWebGLGlass }: FloatingNavBarProps) 
     { value: 'contact' as const, label: copy.nav.contact, icon: <MapPin strokeWidth={1.6} /> },
   ];
 
-  // Hidden on small phones (< md) where the compact top header + drawer handles navigation without masking content
   return (
-    <div
-      className="pointer-events-none fixed inset-x-0 bottom-5 z-40 hidden justify-center px-4 md:flex"
-      style={{
-        transitionProperty: 'transform, opacity',
-        transitionDuration: '450ms',
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        transform: visible ? 'translate3d(0, 0, 0)' : 'translate3d(0, 24px, 0)',
-        opacity: visible ? 1 : 0,
-      }}
-      aria-hidden={!visible}
-    >
-      <div className={visible ? 'pointer-events-auto' : 'pointer-events-none'}>
-        {canUseWebGLGlass ? (
+    <div className="dark pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 md:hidden">
+      <div className="pointer-events-auto w-full max-w-[410px]">
+        <GlassSafe
+          enabled={canUseWebGLGlass}
+          fallback={
+            <nav
+              aria-label={copy.nav.floatingLabel}
+              className="grid grid-cols-5 items-center gap-0.5 rounded-full border border-linen/20 bg-olive-night/88 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+            >
+              {items.map((item) => {
+                const isSelected = active === item.value;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => handleSelect(item.value)}
+                    className={`flex min-h-12 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] font-semibold transition-colors duration-200 ${
+                      isSelected
+                        ? 'bg-gold/20 text-gold-light'
+                        : 'text-linen/75 hover:text-linen'
+                    }`}
+                  >
+                    <span className="[&_svg]:size-4" aria-hidden="true">
+                      {item.icon}
+                    </span>
+                    <span className="max-w-full truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          }
+        >
           <GlassTabBar
             aria-label={copy.nav.floatingLabel}
             items={items}
@@ -86,35 +99,10 @@ export function FloatingNavBar({ copy, canUseWebGLGlass }: FloatingNavBarProps) 
             onValueChange={handleSelect}
             surface="hybrid"
             lens="frosted"
-            style={{ '--tab-bar-accent': '#2D3E29' } as CSSProperties}
+            className="w-full"
+            style={{ '--tab-bar-accent': '#D8AC52', width: '100%' } as CSSProperties}
           />
-        ) : (
-          <nav
-            aria-label={copy.nav.floatingLabel}
-            className="flex items-center gap-1 rounded-full border border-hairline bg-linen/88 p-1.5 shadow-[var(--shadow-photo)] backdrop-blur-md"
-          >
-            {items.map((item) => {
-              const isSelected = active === item.value;
-              return (
-                <button
-                  key={item.value}
-                  type="button"
-                  onClick={() => handleSelect(item.value)}
-                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-semibold transition-colors duration-200 ${
-                    isSelected
-                      ? 'bg-olive text-linen'
-                      : 'text-ink-muted hover:bg-sand hover:text-ink'
-                  }`}
-                >
-                  <span className="[&_svg]:size-4" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        )}
+        </GlassSafe>
       </div>
     </div>
   );

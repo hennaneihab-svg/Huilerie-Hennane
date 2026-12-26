@@ -12,7 +12,7 @@ import { ContactSection } from '@/components/ContactSection';
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('fr');
-  const { canUseWebGLGlass, canPlayAmbientVideo, prefersReducedMotion, isDesktop } =
+  const { canUseWebGLGlass, prefersReducedMotion, isDesktop } =
     useGlassCapability();
   const copy = CONTENT[lang];
 
@@ -35,14 +35,17 @@ export default function App() {
         <HeroSection
           copy={copy}
           canUseWebGLGlass={canUseWebGLGlass}
-          canPlayAmbientVideo={canPlayAmbientVideo}
           enableParallax={isDesktop && !prefersReducedMotion}
         />
         <ProcessSection copy={copy} />
-        <OffersSection copy={copy} />
+        <OffersSection
+          copy={copy}
+          canUseWebGLGlass={canUseWebGLGlass}
+          prefersReducedMotion={prefersReducedMotion}
+        />
         <HistorySection copy={copy} />
         <FaqSection copy={copy} canUseWebGLGlass={canUseWebGLGlass} />
-        <ContactSection copy={copy} />
+        <ContactSection copy={copy} canUseWebGLGlass={canUseWebGLGlass} />
       </main>
       <FloatingNavBar copy={copy} canUseWebGLGlass={canUseWebGLGlass} />
     </div>

@@ -16,7 +16,7 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Asymmetric editorial intro */}
-        <Reveal className="grid gap-6 border-b border-hairline pb-10 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-12">
+        <Reveal staggerIndex={0} className="grid gap-6 border-b border-hairline pb-10 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-12">
           <div className="lg:col-span-5">
             <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-ink">
               {copy.process.eyebrow}
@@ -33,9 +33,9 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
         </Reveal>
 
         {/* Sticky photograph + numbered editorial ledger */}
-        <Reveal delayMs={90} className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-14">
           {/* Left Visual */}
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
+          <Reveal staggerIndex={1} className="lg:sticky lg:top-28 lg:col-span-5">
             <figure>
               <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand shadow-[var(--shadow-editorial)]">
                 <img
@@ -61,32 +61,31 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
                 </div>
               </figcaption>
             </figure>
-          </div>
+          </Reveal>
 
-          {/* Right 4 Real Steps */}
+          {/* Right 4 Real Steps with unified 80ms stagger */}
           <ol className="divide-y divide-hairline border-b border-hairline lg:col-span-7">
-            {copy.process.steps.map((step) => (
-              <li
-                key={step.number}
-                className="grid gap-3 py-7 first:pt-0 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-8"
-              >
-                <div className="sm:col-span-2">
-                  <span className="font-display text-stat font-normal text-gold-ink tabular-nums">
-                    {step.number}
-                  </span>
-                </div>
-                <div className="sm:col-span-10">
-                  <h3 className="font-display text-h3 font-semibold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 max-w-[58ch] text-body text-ink-muted">
-                    {step.description}
-                  </p>
-                </div>
+            {copy.process.steps.map((step, idx) => (
+              <li key={step.number} className="py-7 first:pt-0 sm:py-8">
+                <Reveal staggerIndex={idx + 1} className="grid gap-3 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                  <div className="sm:col-span-2">
+                    <span className="font-display text-stat font-normal text-gold-ink tabular-nums">
+                      {step.number}
+                    </span>
+                  </div>
+                  <div className="sm:col-span-10">
+                    <h3 className="font-display text-h3 font-semibold text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-[58ch] text-body text-ink-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

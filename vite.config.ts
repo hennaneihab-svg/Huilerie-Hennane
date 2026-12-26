@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: '/Huilerie-Hennane/',
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -14,18 +14,20 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
-            return 'react-vendor';
-          }
-          if (id.includes('node_modules/@ui-sdk') || id.includes('src/components/liquid-glass')) {
-            return 'liquid-glass';
-          }
+  build: isSsrBuild
+    ? undefined
+    : {
+        rollupOptions: {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+                return 'react-vendor';
+              }
+              if (id.includes('node_modules/@ui-sdk') || id.includes('src/components/liquid-glass')) {
+                return 'liquid-glass';
+              }
+            },
+          },
         },
       },
-    },
-  },
-});
+}));

@@ -14,43 +14,47 @@ export function HistorySection({ copy }: HistorySectionProps) {
       className="bg-linen py-[var(--spacing-section)] text-ink"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        <Reveal className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Narrative & 3 Honest Milestones */}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Narrative & 3 Honest Milestones with unified 80ms stagger */}
           <div className="lg:col-span-7">
-            <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-ink">
-              {copy.history.eyebrow}
-            </p>
-            <h2 className="font-display text-h2 font-semibold text-ink">
-              {copy.history.title}
-            </h2>
-            <p className="mt-5 max-w-[60ch] text-lead text-ink-muted">
-              {copy.history.intro}
-            </p>
+            <Reveal staggerIndex={0}>
+              <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-ink">
+                {copy.history.eyebrow}
+              </p>
+              <h2 className="font-display text-h2 font-semibold text-ink">
+                {copy.history.title}
+              </h2>
+              <p className="mt-5 max-w-[60ch] text-lead text-ink-muted">
+                {copy.history.intro}
+              </p>
+            </Reveal>
 
             {/* Timeline with logical border-start for native LTR/RTL mirroring */}
             <ol className="mt-10 space-y-8 border-s border-hairline ps-6 sm:ps-8">
-              {copy.history.milestones.map((milestone) => (
+              {copy.history.milestones.map((milestone, idx) => (
                 <li key={milestone.period} className="relative">
                   <span
                     aria-hidden="true"
                     className="absolute -start-[calc(1.5rem+5px)] top-1.5 h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-linen sm:-start-[calc(2rem+5px)]"
                   />
-                  <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
-                    {milestone.period}
-                  </p>
-                  <h3 className="mt-1 font-display text-h3 font-semibold text-ink">
-                    {milestone.title}
-                  </h3>
-                  <p className="mt-2 max-w-[56ch] text-body text-ink-muted">
-                    {milestone.description}
-                  </p>
+                  <Reveal staggerIndex={idx + 1}>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
+                      {milestone.period}
+                    </p>
+                    <h3 className="mt-1 font-display text-h3 font-semibold text-ink">
+                      {milestone.title}
+                    </h3>
+                    <p className="mt-2 max-w-[56ch] text-body text-ink-muted">
+                      {milestone.description}
+                    </p>
+                  </Reveal>
                 </li>
               ))}
             </ol>
           </div>
 
           {/* Archival Photograph + Monumental Stat Strip */}
-          <div className="lg:col-span-5">
+          <Reveal staggerIndex={2} className="lg:col-span-5">
             <figure className="mx-auto max-w-md lg:ms-auto lg:me-0">
               <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand shadow-[var(--shadow-editorial)]">
                 <img
@@ -74,8 +78,8 @@ export function HistorySection({ copy }: HistorySectionProps) {
                 </p>
               </figcaption>
             </figure>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

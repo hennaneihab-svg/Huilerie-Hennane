@@ -1,145 +1,265 @@
-import { Check } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Check, Disc3, Droplets, Package } from 'lucide-react';
+import { GlassBadge } from '@/components/liquid-glass/glass-badge';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassCard } from '@/components/liquid-glass/glass-card';
+import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
-import { buildWhatsAppUrl, type SiteCopy } from '@/data/content';
+import { buildWhatsAppUrl, type OfferItem, type SiteCopy } from '@/data/content';
 import { WhatsAppIcon } from '@/components/Icons';
+
+const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
 interface OffersSectionProps {
   copy: SiteCopy;
+  canUseWebGLGlass: boolean;
+  prefersReducedMotion: boolean;
 }
 
-export function OffersSection({ copy }: OffersSectionProps) {
-  const featuredOffer = copy.offers.items.find((item) => item.featured) ?? copy.offers.items[0];
-  const secondaryOffers = copy.offers.items.filter((item) => item.id !== featuredOffer.id);
+const OFFER_ICONS: Record<OfferItem['id'], typeof Droplets> = {
+  familles: Droplets,
+  commercants: Package,
+  trituration: Disc3,
+};
+
+export function OffersSection({
+  copy,
+  canUseWebGLGlass,
+  prefersReducedMotion,
+}: OffersSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgImgRef = useRef<HTMLDivElement>(null);
+
+  // Smooth 60fps scroll-linked GPU parallax + gentle scale(1 -> 1.06) drift (disabled if prefers-reduced-motion)
+  useEffect(() => {
+    const section = sectionRef.current;
+    const bg = bgImgRef.current;
+    if (!section || !bg) return;
+
+    if (prefersReducedMotion) {
+      bg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+      const translateY = (progress - 0.5) * 48;
+      const scale = 1.0 + progress * 0.06;
+      bg.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [prefersReducedMotion]);
+
+  const renderCardBody = (offer: OfferItem) => {
+    const isFeatured = Boolean(offer.featured);
+    const FormatIcon = OFFER_ICONS[offer.id];
+    const waUrl = buildWhatsAppUrl(offer.whatsappMessage);
+
+    return (
+      <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-7">
+        <div>
+          {/* Top bar: format icon + badge (official GlassBadge on featured offer) + volume pill */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-linen/20 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
+                  isFeatured
+                    ? 'border-gold-light/60 bg-gold/25 text-gold-light'
+                    : 'border-linen/25 bg-[#0F140D]/55 text-gold-light'
+                }`}
+              >
+                <FormatIcon className="h-4.5 w-4.5" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+
+              {isFeatured ? (
+                <GlassSafe
+                  enabled={canUseWebGLGlass}
+                  fallback={
+                    <span className="inline-flex h-6 items-center rounded-full bg-gold px-3 text-[11px] font-semibold text-ink">
+                      {offer.badge}
+                    </span>
+                  }
+                >
+                  <GlassBadge
+                    dotColor="#1C1E19"
+                    speed={0.18}
+                    className="h-6 w-36 bg-gold text-[11px] text-ink"
+                  >
+                    {offer.badge}
+                  </GlassBadge>
+                </GlassSafe>
+              ) : (
+                <span className="text-xs font-semibold uppercase tracking-wide text-gold-light">
+                  {offer.badge}
+                </span>
+              )}
+            </div>
+
+            <span className="rounded-full border border-linen/25 bg-[#0F140D]/65 px-3 py-1 text-xs font-semibold text-linen">
+              {offer.volumeTag}
+            </span>
+          </div>
+
+          <h3 className="mt-5 font-display text-h3 font-semibold text-linen">
+            {offer.title}
+          </h3>
+
+          <p className="mt-3 text-sm leading-relaxed text-linen/90 sm:text-[15px]">
+            {offer.description}
+          </p>
+
+          <ul className="mt-5 space-y-2.5 border-t border-linen/15 pt-5">
+            {offer.highlights.map((highlight) => (
+              <li key={highlight} className="flex items-start gap-2.5 text-sm text-linen/95">
+                <Check
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-light"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Official GlassButton WhatsApp CTA — guaranteed single line */}
+        <div className="mt-7 pt-2">
+          <GlassSafe
+            enabled={canUseWebGLGlass}
+            fallback={
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold backdrop-blur-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  isFeatured
+                    ? 'bg-gold text-ink hover:bg-gold-light'
+                    : 'border border-gold-light/60 bg-[#0F140D]/75 text-linen hover:bg-gold hover:text-ink'
+                }`}
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>{offer.ctaLabel}</span>
+              </a>
+            }
+          >
+            <GlassButton
+              asChild
+              material="tinted"
+              size="lg"
+              tempo="quick"
+              icon={<WhatsAppIcon className="h-4 w-4 shrink-0" />}
+              iconPosition="start"
+              className={`w-full px-4 text-sm ${
+                isFeatured
+                  ? 'bg-gold text-ink hover:bg-gold-light'
+                  : 'border border-gold-light/55 bg-olive/90 text-linen hover:bg-gold hover:text-ink'
+              }`}
+            >
+              <a href={waUrl} target="_blank" rel="noopener noreferrer">
+                {offer.ctaLabel}
+              </a>
+            </GlassButton>
+          </GlassSafe>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="offres"
-      className="border-y border-hairline bg-sand py-[var(--spacing-section)] text-ink"
+      className="dark relative overflow-hidden border-y border-hairline-dark bg-[#0F140D] py-[var(--spacing-section)] text-linen"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-        {/* Header */}
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+      {/* Full-bleed Nano Banana pure golden olive oil ribbon with smooth 60fps scroll-linked motion */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div
+          ref={bgImgRef}
+          className="h-full w-full bg-cover bg-center opacity-95 will-change-transform"
+          style={{
+            backgroundImage: `url('${asset('images/offers-oil-bg.jpg')}')`,
+          }}
+        />
+        {/* Light veil so the sweeping golden oil stays vivid behind the translucent glass cards */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0F140D]/62 via-[#0F140D]/28 to-[#0F140D]/72" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+        {/* Section Header */}
+        <Reveal staggerIndex={0} className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-ink">
+            <p className="tracking-eyebrow text-eyebrow mb-3 font-sans font-semibold uppercase text-gold-light">
               {copy.offers.eyebrow}
             </p>
-            <h2 className="font-display text-h2 font-semibold text-ink">
+            <h2 className="font-display text-h2 font-semibold text-linen">
               {copy.offers.title}
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-body text-ink-muted">{copy.offers.subtitle}</p>
-            <p className="mt-2 text-xs font-semibold text-olive">
+            <p className="text-body text-linen/90">{copy.offers.subtitle}</p>
+            <p className="mt-2 text-xs font-semibold text-gold-light">
               {copy.offers.pricingNote}
             </p>
           </div>
         </Reveal>
 
-        {/* Asymmetric 5/7 Conversion Grid (no identical 3-column template cards) */}
-        <Reveal delayMs={90} className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-12 lg:gap-8">
-          {/* Primary Featured Offer: Familles & Particuliers */}
-          <article className="flex flex-col justify-between rounded-[var(--radius-frame)] border border-olive-deep bg-olive p-7 text-linen shadow-[var(--shadow-photo)] sm:p-9 lg:col-span-5">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-linen/15 pb-5">
-                <span className="text-xs font-semibold uppercase tracking-wide text-gold-light">
-                  {featuredOffer.badge}
-                </span>
-                <span className="rounded-full border border-linen/25 bg-olive-deep px-3 py-1 text-xs font-semibold text-linen">
-                  {featuredOffer.volumeTag}
-                </span>
-              </div>
-
-              <h3 className="mt-6 font-display text-h3 font-semibold text-linen">
-                {featuredOffer.title}
-              </h3>
-
-              <p className="mt-3 text-body text-linen/85">
-                {featuredOffer.description}
-              </p>
-
-              <ul className="mt-6 space-y-3 border-t border-linen/15 pt-6">
-                {featuredOffer.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-3 text-sm text-linen/90">
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-light"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8 pt-2">
-              <a
-                href={buildWhatsAppUrl(featuredOffer.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-gold px-6 py-3 text-center text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                <span>{featuredOffer.ctaLabel}</span>
-              </a>
-            </div>
-          </article>
-
-          {/* Secondary Offers: Commerçants & Trituration à façon */}
-          <div className="grid gap-6 lg:col-span-7">
-            {secondaryOffers.map((offer) => (
-              <article
-                key={offer.id}
-                className="flex flex-col justify-between rounded-[var(--radius-frame)] border border-hairline bg-parchment p-6 shadow-[var(--shadow-editorial)] sm:p-8"
-              >
-                <div className="grid gap-6 md:grid-cols-12 md:items-start">
-                  <div className="md:col-span-7">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
-                        {offer.badge}
-                      </span>
-                      <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold text-olive">
-                        {offer.volumeTag}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 font-display text-h3 font-semibold text-ink">
-                      {offer.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-body text-ink-muted">
-                      {offer.description}
-                    </p>
-                  </div>
-
-                  <div className="flex flex-col justify-between gap-5 border-t border-hairline pt-5 md:col-span-5 md:border-s md:border-t-0 md:ps-6 md:pt-0">
-                    <ul className="space-y-2.5">
-                      {offer.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2.5 text-sm text-ink">
-                          <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-olive"
-                            strokeWidth={1.8}
-                            aria-hidden="true"
-                          />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <a
-                      href={buildWhatsAppUrl(offer.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-olive px-5 py-2.5 text-center text-sm font-semibold text-linen transition-colors duration-200 hover:bg-olive-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive"
+        {/* Balanced, airy 3-column translucent liquid-glass cards with unified 80ms stagger */}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-7">
+          {copy.offers.items.map((offer, idx) => {
+            const isFeatured = Boolean(offer.featured);
+            return (
+              <Reveal key={offer.id} staggerIndex={idx + 1} className="h-full">
+                <article className="relative h-full">
+                  {/* Sibling GlassCard layer so GlassBadge & GlassButton never nest inside another [data-glass-host] */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                    <GlassSafe
+                      enabled={canUseWebGLGlass}
+                      fallback={
+                        <div
+                          className={`h-full w-full rounded-[26px] backdrop-blur-[18px] backdrop-saturate-150 ${
+                            isFeatured
+                              ? 'border border-gold/75 bg-[#0F140D]/52 shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-gold/30'
+                              : 'border border-linen/22 bg-[#0F140D]/48 shadow-[0_20px_50px_rgba(0,0,0,0.38)]'
+                          }`}
+                        />
+                      }
                     >
-                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                      <span>{offer.ctaLabel}</span>
-                    </a>
+                      <GlassCard
+                        surface="frosted"
+                        tintAmount="clear"
+                        tintColor={isFeatured ? '#1218106e' : '#0F140D66'}
+                        className={`h-full w-full rounded-[26px] ${
+                          isFeatured
+                            ? 'border border-gold/75 ring-1 ring-gold/30'
+                            : 'border border-linen/22'
+                        }`}
+                      />
+                    </GlassSafe>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+
+                  {renderCardBody(offer)}
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
