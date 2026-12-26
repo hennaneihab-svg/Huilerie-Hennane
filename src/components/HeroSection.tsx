@@ -1,4 +1,4 @@
-import { lazy, useRef } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import { Disc3, Droplets, MapPin, Store } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
@@ -17,6 +17,11 @@ const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePa
 const GRAIN_DATA_URI =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E\")";
 
+interface NetworkInfoLike {
+  saveData?: boolean;
+  effectiveType?: string;
+}
+
 interface HeroSectionProps {
   copy: SiteCopy;
   canUseWebGLGlass: boolean;
@@ -29,7 +34,65 @@ export function HeroSection({
   enableParallax,
 }: HeroSectionProps) {
   const photoFrameRef = useRef<HTMLDivElement>(null);
+  const figureRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [allowVideo, setAllowVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
   useHeroParallax(photoFrameRef, enableParallax);
+
+  // Enable seamless pouring video strictly post-hydration unless reduced-motion or Save-Data / 2G
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = (navigator as Navigator & { connection?: NetworkInfoLike }).connection;
+    const saveData = Boolean(conn?.saveData);
+    const slow2g = conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g';
+    if (!reduced && !saveData && !slow2g) {
+      setAllowVideo(true);
+    }
+  }, []);
+
+  // Auto-pause video when Hero scrolls out of view (frees 100% decoder/GPU before #offres)
+  useEffect(() => {
+    if (!allowVideo) return;
+    const fig = figureRef.current;
+    const vid = videoRef.current;
+    if (!fig || !vid) return;
+
+    const tryPlay = () => {
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Silent fallback to pristine WebP poster (e.g., iOS Low Power Mode)
+          setVideoReady(false);
+        });
+      }
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      tryPlay();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          tryPlay();
+        } else {
+          vid.pause();
+        }
+      },
+      { rootMargin: '150px 0px 150px 0px', threshold: 0.01 }
+    );
+
+    observer.observe(fig);
+    return () => {
+      observer.disconnect();
+      vid.pause();
+    };
+  }, [allowVideo]);
 
   const whatsappUrl = buildWhatsAppUrl(copy.hero.primaryWhatsappMsg);
   const proofIcons = [Disc3, Droplets, Store];
@@ -134,12 +197,15 @@ export function HeroSection({
             </Reveal>
           </div>
 
-          {/* Real Bottles Showcase: refined editorial frame, soft golden back-glow, gentle scroll float & frosted badge */}
+          {/* Studio Pouring Olive Oil Cinemagraph ("Le Fil d'Or"): instant WebP poster + seamless 60fps loop */}
           <div className="lg:col-span-5">
             <Reveal immediate staggerIndex={2}>
               <div ref={photoFrameRef} className={enableParallax ? 'will-change-transform' : undefined}>
-                <figure className="relative mx-auto max-w-[335px] sm:max-w-[385px] lg:ms-auto lg:me-0 lg:max-w-[405px]">
-                  {/* Soft warm golden back-glow behind the bottles (desktop blur, mobile uses radial gradient without 48px Gaussian filter) */}
+                <figure
+                  ref={figureRef}
+                  className="relative mx-auto max-w-[335px] sm:max-w-[385px] lg:ms-auto lg:me-0 lg:max-w-[405px]"
+                >
+                  {/* Soft warm golden back-glow behind the studio frame */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -inset-6 hidden rounded-[40px] blur-3xl md:block"
@@ -150,24 +216,48 @@ export function HeroSection({
                   />
 
                   <div className="relative overflow-hidden rounded-[26px] border border-gold-light/25 bg-[#151c13] p-1.5 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.72)]">
-                    <div className="relative overflow-hidden rounded-[21px]">
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[21px] bg-[#141812]">
+                      {/* Instant LCP Frame-0 WebP Studio Master (30 KB) */}
                       <img
-                        src={asset('assets/images/hero-bottles.webp')}
+                        src={asset('assets/images/hero-pour-poster.webp')}
                         alt={copy.hero.photoCaption}
-                        width={576}
-                        height={720}
+                        width={720}
+                        height={900}
                         loading="eager"
                         fetchPriority="high"
                         decoding="async"
-                        className="aspect-[4/5] w-full object-cover object-center"
+                        className="h-full w-full object-cover object-center"
                       />
+
+                      {/* Seamless 60fps Optical-Flow Pouring Video (auto-pauses off-screen, silent poster fallback on iOS Low Power Mode) */}
+                      {allowVideo && (
+                        <video
+                          ref={videoRef}
+                          aria-hidden="true"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="auto"
+                          disablePictureInPicture
+                          disableRemotePlayback
+                          onPlaying={() => setVideoReady(true)}
+                          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ${
+                            videoReady ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        >
+                          <source src={asset('assets/video/hero-pour.webm')} type="video/webm" />
+                          <source src={asset('assets/video/hero-pour.mp4')} type="video/mp4" />
+                        </video>
+                      )}
+
                       {/* Soft bottom vignette for natural editorial integration */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11160F]/82 via-transparent to-[#11160F]/15"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11160F]/82 via-transparent to-[#11160F]/12"
                       />
 
-                      {/* Semi-transparent frosted glass floating badge (pure CSS glass, dot removed) */}
+                      {/* Semi-transparent frosted glass floating badge */}
                       <div className="dark absolute inset-x-3.5 bottom-3.5">
                         <div className="flex items-center justify-center rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen shadow-[0_12px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
                           <span>{copy.hero.photoBadge}</span>

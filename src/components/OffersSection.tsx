@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Check, Disc3, Droplets, Package } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { buildWhatsAppUrl, type OfferItem, type SiteCopy } from '@/data/content';
@@ -18,12 +18,6 @@ interface OffersSectionProps {
   canUseWebGLGlass: boolean;
 }
 
-const OFFER_ICONS: Record<OfferItem['id'], typeof Droplets> = {
-  familles: Droplets,
-  commercants: Package,
-  trituration: Disc3,
-};
-
 /**
  * 60fps mobile & desktop Offers section:
  * - Native `<img loading="lazy" decoding="async">` golden olive oil backdrop (ZERO JS scroll/rAF
@@ -36,7 +30,6 @@ const OFFER_ICONS: Record<OfferItem['id'], typeof Droplets> = {
 export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
   const renderCard = (offer: OfferItem) => {
     const isFeatured = Boolean(offer.featured);
-    const FormatIcon = OFFER_ICONS[offer.id];
     const waUrl = buildWhatsAppUrl(offer.whatsappMessage);
 
     return (
@@ -54,19 +47,9 @@ export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
         />
 
         <div className="relative z-10">
-          {/* Top bar: format icon + crisp static CSS badge on featured offer + volume pill */}
-          <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-2.5 border-b border-linen/20 pb-4">
-            <div className="flex items-center gap-2.5">
-              <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
-                  isFeatured
-                    ? 'border-gold-light/60 bg-gold/25 text-gold-light'
-                    : 'border-linen/25 bg-[#0F140D]/55 text-gold-light'
-                }`}
-              >
-                <FormatIcon className="h-4.5 w-4.5" strokeWidth={1.6} aria-hidden="true" />
-              </span>
-
+          {/* Top bar: crisp badge / eyebrow + volume pill (zero generic circular icons) */}
+          <div className="flex min-h-[36px] flex-wrap items-center justify-between gap-2.5 border-b border-linen/20 pb-4">
+            <div className="flex items-center">
               {isFeatured ? (
                 <span className="inline-flex h-6.5 items-center whitespace-nowrap rounded-full border border-gold-light/60 bg-gold px-3.5 text-[11px] font-semibold leading-none text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
                   {offer.badge}
