@@ -1,12 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { lazy, useEffect, useRef } from 'react';
 import { Check, Disc3, Droplets, Package } from 'lucide-react';
-import { GlassBadge } from '@/components/liquid-glass/glass-badge';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { buildWhatsAppUrl, type OfferItem, type SiteCopy } from '@/data/content';
 import { WhatsAppIcon } from '@/components/Icons';
+
+const GlassButton = lazy(() =>
+  import('@/components/liquid-glass/glass-button').then((m) => ({
+    default: m.GlassButton,
+  }))
+);
+const GlassCard = lazy(() =>
+  import('@/components/liquid-glass/glass-card').then((m) => ({
+    default: m.GlassCard,
+  }))
+);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -30,7 +38,7 @@ export function OffersSection({
   const sectionRef = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLDivElement>(null);
 
-  // Smooth 60fps scroll-linked GPU parallax + gentle scale(1 -> 1.06) drift (disabled if prefers-reduced-motion)
+  // Viewport-gated 60fps scroll-linked GPU parallax + gentle scale(1 -> 1.06) drift (zero React setState)
   useEffect(() => {
     const section = sectionRef.current;
     const bg = bgImgRef.current;
@@ -42,6 +50,8 @@ export function OffersSection({
     }
 
     let rafId = 0;
+    let inView = false;
+
     const update = () => {
       rafId = 0;
       const rect = section.getBoundingClientRect();
@@ -53,12 +63,26 @@ export function OffersSection({
     };
 
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
+      if (inView && !rafId) {
+        rafId = window.requestAnimationFrame(update);
+      }
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = Boolean(entries[0]?.isIntersecting);
+        if (inView && !rafId) {
+          rafId = window.requestAnimationFrame(update);
+        }
+      },
+      { rootMargin: '200px 0px 200px 0px' }
+    );
+
+    observer.observe(section);
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
@@ -72,7 +96,7 @@ export function OffersSection({
     return (
       <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-7">
         <div>
-          {/* Top bar: format icon + badge (official GlassBadge on featured offer) + volume pill */}
+          {/* Top bar: format icon + crisp full-width static liquid-glass badge on featured offer (micro-fix #2) + volume pill */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-linen/20 pb-4">
             <div className="flex items-center gap-2.5">
               <span
@@ -89,18 +113,21 @@ export function OffersSection({
                 <GlassSafe
                   enabled={canUseWebGLGlass}
                   fallback={
-                    <span className="inline-flex h-6 items-center rounded-full bg-gold px-3 text-[11px] font-semibold text-ink">
+                    <span className="inline-flex h-6.5 items-center whitespace-nowrap rounded-full bg-gold px-3.5 text-[11px] font-semibold text-ink">
                       {offer.badge}
                     </span>
                   }
                 >
-                  <GlassBadge
-                    dotColor="#1C1E19"
-                    speed={0.18}
-                    className="h-6 w-36 bg-gold text-[11px] text-ink"
+                  <GlassCard
+                    surface="frosted"
+                    tintAmount="clear"
+                    tintColor="#B88A2Ef0"
+                    className="inline-flex h-6.5 items-center rounded-full border border-gold-light/55 px-3.5"
                   >
-                    {offer.badge}
-                  </GlassBadge>
+                    <span className="whitespace-nowrap text-[11px] font-semibold leading-none text-ink">
+                      {offer.badge}
+                    </span>
+                  </GlassCard>
                 </GlassSafe>
               ) : (
                 <span className="text-xs font-semibold uppercase tracking-wide text-gold-light">
@@ -185,7 +212,7 @@ export function OffersSection({
       id="offres"
       className="dark relative overflow-hidden border-y border-hairline-dark bg-[#0F140D] py-[var(--spacing-section)] text-linen"
     >
-      {/* Full-bleed Nano Banana pure golden olive oil ribbon with smooth 60fps scroll-linked motion */}
+      {/* Full-bleed Nano Banana pure golden olive oil ribbon (optimized WebP 68KB) with smooth 60fps scroll-linked motion */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -194,7 +221,7 @@ export function OffersSection({
           ref={bgImgRef}
           className="h-full w-full bg-cover bg-center opacity-95 will-change-transform"
           style={{
-            backgroundImage: `url('${asset('images/offers-oil-bg.jpg')}')`,
+            backgroundImage: `url('${asset('images/offers-oil-bg.webp')}')`,
           }}
         />
         {/* Light veil so the sweeping golden oil stays vivid behind the translucent glass cards */}
@@ -227,9 +254,10 @@ export function OffersSection({
             return (
               <Reveal key={offer.id} staggerIndex={idx + 1} className="h-full">
                 <article className="relative h-full">
-                  {/* Sibling GlassCard layer so GlassBadge & GlassButton never nest inside another [data-glass-host] */}
+                  {/* Sibling GlassCard layer paused off-screen via IntersectionObserver(rootMargin: 200px) */}
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                     <GlassSafe
+                      className="h-full w-full"
                       enabled={canUseWebGLGlass}
                       fallback={
                         <div

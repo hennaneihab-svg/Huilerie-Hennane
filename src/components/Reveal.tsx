@@ -41,6 +41,7 @@ export function Reveal({
           if (entry.isIntersecting) {
             setPhase('revealed');
             observer.unobserve(entry.target);
+            observer.disconnect();
             break;
           }
         }

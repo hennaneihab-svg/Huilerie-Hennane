@@ -177,6 +177,7 @@ html[dir="rtl"] [class*="tracking-"] {
   }
 
   body {
+    overflow-x: clip;
     background-color: var(--color-linen);
     color: var(--color-ink);
     font-family: var(--ds-font-sans);
@@ -185,5 +186,10 @@ html[dir="rtl"] [class*="tracking-"] {
 
   section[id] {
     scroll-margin-top: 5rem;
+  }
+
+  .section-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
   }
 }

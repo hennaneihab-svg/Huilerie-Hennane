@@ -1,14 +1,29 @@
-import { useState } from 'react';
+import { lazy, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import {
-  GlassAccordion,
-  GlassAccordionContent,
-  GlassAccordionItem,
-  GlassAccordionTrigger,
-} from '@/components/liquid-glass/glass-accordion';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import type { SiteCopy } from '@/data/content';
+
+const GlassAccordion = lazy(() =>
+  import('@/components/liquid-glass/glass-accordion').then((m) => ({
+    default: m.GlassAccordion,
+  }))
+);
+const GlassAccordionItem = lazy(() =>
+  import('@/components/liquid-glass/glass-accordion').then((m) => ({
+    default: m.GlassAccordionItem,
+  }))
+);
+const GlassAccordionTrigger = lazy(() =>
+  import('@/components/liquid-glass/glass-accordion').then((m) => ({
+    default: m.GlassAccordionTrigger,
+  }))
+);
+const GlassAccordionContent = lazy(() =>
+  import('@/components/liquid-glass/glass-accordion').then((m) => ({
+    default: m.GlassAccordionContent,
+  }))
+);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -25,13 +40,13 @@ export function FaqSection({ copy, canUseWebGLGlass }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="dark relative overflow-hidden border-t border-hairline-dark bg-olive py-[var(--spacing-section)] text-linen"
+      className="section-defer dark relative overflow-hidden border-t border-hairline-dark bg-olive py-[var(--spacing-section)] text-linen"
     >
       {/* Subtle photographic olive backdrop so frosted GlassAccordion has genuine organic depth to refract */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15"
-        style={{ backgroundImage: `url('${asset('assets/images/product_detail.webp')}')` }}
+        style={{ backgroundImage: `url('${asset('assets/images/product-detail.webp')}')` }}
       />
       <div
         aria-hidden="true"

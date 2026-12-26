@@ -11,7 +11,7 @@ export function HistorySection({ copy }: HistorySectionProps) {
   return (
     <section
       id="histoire"
-      className="bg-linen py-[var(--spacing-section)] text-ink"
+      className="section-defer bg-linen py-[var(--spacing-section)] text-ink"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -58,10 +58,13 @@ export function HistorySection({ copy }: HistorySectionProps) {
             <figure className="mx-auto max-w-md lg:ms-auto lg:me-0">
               <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand shadow-[var(--shadow-editorial)]">
                 <img
-                  src={asset('assets/images/history_ancestors_new.jpg')}
+                  src={asset('assets/images/history-ancestors.webp')}
                   alt={copy.history.imageAlt}
-                  className="aspect-[4/5] w-full object-cover object-top"
+                  width={328}
+                  height={500}
                   loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
               <figcaption className="mt-5 flex items-baseline justify-between gap-4 border-t border-hairline pt-5">

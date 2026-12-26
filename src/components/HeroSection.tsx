@@ -1,12 +1,21 @@
-import { useRef } from 'react';
+import { lazy, useRef } from 'react';
 import { Disc3, Droplets, MapPin, Store } from 'lucide-react';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
-import { GlassCard } from '@/components/liquid-glass/glass-card';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { useHeroParallax } from '@/hooks/useHeroParallax';
 import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
 import { WhatsAppIcon } from '@/components/Icons';
+
+const GlassButton = lazy(() =>
+  import('@/components/liquid-glass/glass-button').then((m) => ({
+    default: m.GlassButton,
+  }))
+);
+const GlassCard = lazy(() =>
+  import('@/components/liquid-glass/glass-card').then((m) => ({
+    default: m.GlassCard,
+  }))
+);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -35,7 +44,7 @@ export function HeroSection({
       id="accueil"
       className="relative overflow-hidden bg-[#11160F] pt-24 pb-14 text-linen sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
-      {/* Pure CSS textured dark olive background (#11160F) + slow organic breathing amber halos (zero video, zero text) */}
+      {/* Pure CSS textured dark olive background (#11160F) + slow organic breathing amber halos */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -132,7 +141,7 @@ export function HeroSection({
           {/* Real Bottles Showcase: refined editorial frame, soft golden back-glow, gentle scroll float & liquid-glass badge */}
           <div className="lg:col-span-5">
             <Reveal staggerIndex={2}>
-              <div ref={photoFrameRef} className="will-change-transform">
+              <div ref={photoFrameRef} className={enableParallax ? 'will-change-transform' : undefined}>
                 <figure className="relative mx-auto max-w-[335px] sm:max-w-[385px] lg:ms-auto lg:me-0 lg:max-w-[405px]">
                   {/* Soft warm golden back-glow behind the bottles */}
                   <div
@@ -147,10 +156,14 @@ export function HeroSection({
                   <div className="relative overflow-hidden rounded-[26px] border border-gold-light/25 bg-[#151c13] p-1.5 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.72)]">
                     <div className="relative overflow-hidden rounded-[21px]">
                       <img
-                        src={asset('assets/images/hero_background_real.jpg')}
+                        src={asset('assets/images/hero-bottles.webp')}
                         alt={copy.hero.photoCaption}
-                        className="aspect-[4/5] w-full object-cover object-center"
+                        width={576}
+                        height={1024}
                         loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        className="aspect-[4/5] w-full object-cover object-center"
                       />
                       {/* Soft bottom vignette for natural editorial integration */}
                       <div
@@ -158,13 +171,12 @@ export function HeroSection({
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11160F]/82 via-transparent to-[#11160F]/15"
                       />
 
-                      {/* Semi-transparent liquid-glass floating badge */}
+                      {/* Semi-transparent liquid-glass floating badge (dot removed per micro-fix #1) */}
                       <div className="dark absolute inset-x-3.5 bottom-3.5">
                         <GlassSafe
                           enabled={canUseWebGLGlass}
                           fallback={
-                            <div className="flex items-center gap-2.5 rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen backdrop-blur-md">
-                              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-light" aria-hidden="true" />
+                            <div className="flex items-center justify-center rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen backdrop-blur-md">
                               <span>{copy.hero.photoBadge}</span>
                             </div>
                           }
@@ -175,8 +187,7 @@ export function HeroSection({
                             tintColor="#11160f8f"
                             className="rounded-full border border-linen/20 px-4 py-2.5"
                           >
-                            <div className="flex items-center gap-2.5 text-xs font-semibold text-linen">
-                              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-light" aria-hidden="true" />
+                            <div className="flex items-center justify-center text-xs font-semibold text-linen">
                               <span>{copy.hero.photoBadge}</span>
                             </div>
                           </GlassCard>

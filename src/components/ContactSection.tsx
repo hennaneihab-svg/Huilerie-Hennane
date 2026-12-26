@@ -1,10 +1,15 @@
-import { type FormEvent, useState } from 'react';
+import { lazy, type FormEvent, useState } from 'react';
 import { CheckCircle2, Clock, ExternalLink, MapPin, Phone, Share2 } from 'lucide-react';
-import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/Icons';
+
+const GlassButton = lazy(() =>
+  import('@/components/liquid-glass/glass-button').then((m) => ({
+    default: m.GlassButton,
+  }))
+);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -35,7 +40,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
   return (
     <section
       id="contact"
-      className="bg-olive-night pt-[var(--spacing-section)] pb-28 text-linen md:pb-14"
+      className="section-defer bg-olive-night pt-[var(--spacing-section)] pb-28 text-linen md:pb-14"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Conversion Header */}
@@ -336,8 +341,12 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3.5">
               <img
-                src={asset('assets/images/logo_transparent_crop.png')}
+                src={asset('assets/images/logo-clair.webp')}
                 alt={copy.brandName}
+                width={320}
+                height={176}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto shrink-0 object-contain"
               />
               <div>

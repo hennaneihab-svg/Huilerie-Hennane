@@ -1,8 +1,13 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import { lazy, type CSSProperties, useEffect, useState } from 'react';
 import { BookOpen, Disc3, HelpCircle, MapPin, Package } from 'lucide-react';
-import { GlassTabBar } from '@/components/liquid-glass/glass-tab-bar';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import type { SiteCopy } from '@/data/content';
+
+const GlassTabBar = lazy(() =>
+  import('@/components/liquid-glass/glass-tab-bar').then((m) => ({
+    default: m.GlassTabBar,
+  }))
+);
 
 type SectionId = 'procede' | 'offres' | 'histoire' | 'faq' | 'contact';
 
@@ -96,7 +101,7 @@ export function FloatingNavBar({ copy, canUseWebGLGlass }: FloatingNavBarProps) 
             aria-label={copy.nav.floatingLabel}
             items={items}
             value={active}
-            onValueChange={handleSelect}
+            onValueChange={(v) => handleSelect(v as SectionId)}
             surface="hybrid"
             lens="frosted"
             className="w-full"

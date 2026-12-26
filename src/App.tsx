@@ -24,7 +24,7 @@ export default function App() {
   }, [lang, copy.metaTitle]);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-linen font-sans text-ink antialiased selection:bg-olive selection:text-linen">
+    <div className="min-h-screen bg-linen font-sans text-ink antialiased selection:bg-olive selection:text-linen">
       <Header
         lang={lang}
         copy={copy}

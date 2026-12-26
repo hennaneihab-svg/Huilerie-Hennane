@@ -17,6 +17,11 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: isSsrBuild
     ? undefined
     : {
+        modulePreload: {
+          resolveDependencies(_filename, deps) {
+            return deps.filter((dep) => !dep.includes('liquid-glass'));
+          },
+        },
         rollupOptions: {
           output: {
             manualChunks(id) {
@@ -25,6 +30,9 @@ export default defineConfig(({ isSsrBuild }) => ({
               }
               if (id.includes('node_modules/@ui-sdk') || id.includes('src/components/liquid-glass')) {
                 return 'liquid-glass';
+              }
+              if (id.includes('node_modules/lucide-react')) {
+                return 'icons';
               }
             },
           },

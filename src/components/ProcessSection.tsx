@@ -12,7 +12,7 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
   return (
     <section
       id="procede"
-      className="bg-linen py-[var(--spacing-section)] text-ink"
+      className="section-defer bg-linen py-[var(--spacing-section)] text-ink"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Asymmetric editorial intro */}
@@ -39,10 +39,13 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
             <figure>
               <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline bg-sand shadow-[var(--shadow-editorial)]">
                 <img
-                  src={asset('assets/images/product_detail.webp')}
+                  src={asset('assets/images/product-detail.webp')}
                   alt={copy.process.visualCaption}
-                  className="aspect-[4/4] w-full object-cover sm:aspect-[4/5]"
+                  width={1024}
+                  height={1024}
                   loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/4] w-full object-cover sm:aspect-[4/5]"
                 />
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-hairline pt-4">
