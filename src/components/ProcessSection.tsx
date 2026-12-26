@@ -12,7 +12,7 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
   return (
     <section
       id="procede"
-      className="section-defer bg-linen py-[var(--spacing-section)] text-ink"
+      className="bg-linen py-[var(--spacing-section)] text-ink"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Asymmetric editorial intro */}
@@ -41,8 +41,8 @@ export function ProcessSection({ copy }: ProcessSectionProps) {
                 <img
                   src={asset('assets/images/product-detail.webp')}
                   alt={copy.process.visualCaption}
-                  width={1024}
-                  height={1024}
+                  width={768}
+                  height={768}
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/4] w-full object-cover sm:aspect-[4/5]"

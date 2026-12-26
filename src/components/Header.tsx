@@ -114,8 +114,8 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
           <img
             src={asset('assets/images/logo-clair.webp')}
             alt={copy.brandName}
-            width={320}
-            height={176}
+            width={180}
+            height={99}
             decoding="async"
             className="block h-7 w-auto shrink-0 object-contain group-data-[scrolled=true]:hidden sm:h-11"
           />
@@ -123,8 +123,9 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
             src={asset('assets/images/logo-fonce.webp')}
             alt=""
             aria-hidden="true"
-            width={320}
-            height={176}
+            width={180}
+            height={99}
+            loading="lazy"
             decoding="async"
             className="hidden h-7 w-auto shrink-0 object-contain group-data-[scrolled=true]:block sm:h-11"
           />
@@ -155,13 +156,13 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div dir="ltr" className="dark shrink-0">
             <GlassSafe
-              alwaysActive
+              className="inline-flex"
               enabled={canUseWebGLGlass}
               fallback={
                 <div
                   role="radiogroup"
                   aria-label={copy.nav.langGroupLabel}
-                  className="inline-flex items-center rounded-full border border-linen/25 bg-olive-deep/90 p-0.5 backdrop-blur-md"
+                  className="inline-flex items-center rounded-full border border-linen/25 bg-olive-deep/90 p-0.5 backdrop-blur-md transition-colors duration-300 group-data-[scrolled=true]:border-hairline group-data-[scrolled=true]:bg-sand/95"
                 >
                   {langOptions.map((opt) => {
                     const selected = lang === opt.value;

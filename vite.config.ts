@@ -28,9 +28,6 @@ export default defineConfig(({ isSsrBuild }) => ({
               if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
                 return 'react-vendor';
               }
-              if (id.includes('node_modules/@ui-sdk') || id.includes('src/components/liquid-glass')) {
-                return 'liquid-glass';
-              }
               if (id.includes('node_modules/lucide-react')) {
                 return 'icons';
               }

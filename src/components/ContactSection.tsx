@@ -1,4 +1,4 @@
-import { lazy, type FormEvent, useState } from 'react';
+import { lazy, type FormEvent, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock, ExternalLink, MapPin, Phone, Share2 } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
@@ -23,6 +23,25 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const [loadMap, setLoadMap] = useState(false);
+
+  // Only load Google Maps iframe (~500-700 KB) once user actually nears #contact
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el || loadMap || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px 200px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loadMap]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -40,7 +59,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
   return (
     <section
       id="contact"
-      className="section-defer bg-olive-night pt-[var(--spacing-section)] pb-28 text-linen md:pb-14"
+      className="bg-olive-night pt-[var(--spacing-section)] pb-28 text-linen md:pb-14"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Conversion Header */}
@@ -206,16 +225,26 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
               </li>
             </ul>
 
-            {/* Official Google Maps Embed pinned to exact Huilerie Hennane coordinates (34.82576, -1.5267117) with dark CSS filter */}
-            <div className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep shadow-[var(--shadow-photo)]">
+            {/* Official Google Maps Embed pinned to exact Huilerie Hennane coordinates (34.82576, -1.5267117) — loaded strictly when nearing #contact */}
+            <div
+              ref={mapContainerRef}
+              className="overflow-hidden rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep shadow-[var(--shadow-photo)]"
+            >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#151d13]">
-                <iframe
-                  title={copy.contact.addressValue}
-                  src={BUSINESS.mapsEmbedUrl}
-                  className="h-full w-full border-0 [filter:invert(90%)_hue-rotate(175deg)_saturate(0.55)_brightness(0.9)_contrast(0.95)]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                {loadMap ? (
+                  <iframe
+                    title={copy.contact.addressValue}
+                    src={BUSINESS.mapsEmbedUrl}
+                    className="h-full w-full border-0 [filter:invert(90%)_hue-rotate(175deg)_saturate(0.55)_brightness(0.9)_contrast(0.95)]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-xs text-linen/70">
+                    <MapPin className="h-6 w-6 text-gold-light" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="font-medium text-linen/85">{copy.contact.addressValue}</span>
+                  </div>
+                )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline-dark px-4 py-3.5 text-xs">
                 <span className="font-medium text-linen/85">{copy.contact.addressValue}</span>
@@ -345,8 +374,8 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
               <img
                 src={asset('assets/images/logo-clair.webp')}
                 alt={copy.brandName}
-                width={320}
-                height={176}
+                width={180}
+                height={99}
                 loading="lazy"
                 decoding="async"
                 className="h-11 w-auto shrink-0 object-contain"

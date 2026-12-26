@@ -33,6 +33,8 @@ export function useHeroParallax(
     };
 
     const onScroll = () => {
+      const limit = Math.max(window.innerHeight, 640);
+      if (window.scrollY > limit + 120) return;
       if (!rafId) {
         rafId = window.requestAnimationFrame(update);
       }

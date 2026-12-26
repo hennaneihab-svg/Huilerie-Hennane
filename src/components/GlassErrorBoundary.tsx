@@ -89,7 +89,7 @@ export function GlassSafe({
           observer.disconnect();
         }
       },
-      { rootMargin: '250px 0px 250px 0px', threshold: 0 }
+      { rootMargin: '700px 0px 700px 0px', threshold: 0 }
     );
 
     observer.observe(el);

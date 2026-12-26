@@ -11,7 +11,7 @@ export function HistorySection({ copy }: HistorySectionProps) {
   return (
     <section
       id="histoire"
-      className="section-defer bg-linen py-[var(--spacing-section)] text-ink"
+      className="bg-linen py-[var(--spacing-section)] text-ink"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">

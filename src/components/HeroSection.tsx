@@ -59,7 +59,7 @@ export function HeroSection({
           }}
         />
         <div
-          className="absolute inset-0 opacity-[0.045]"
+          className="absolute inset-0 hidden opacity-[0.045] md:block"
           style={{ backgroundImage: GRAIN_DATA_URI }}
         />
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#11160F] to-transparent" />
@@ -70,7 +70,7 @@ export function HeroSection({
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Copy & CTAs */}
           <div className="min-w-0 lg:col-span-7">
-            <Reveal staggerIndex={0}>
+            <Reveal immediate staggerIndex={0}>
               <p className="tracking-eyebrow text-eyebrow mb-4 font-sans font-semibold uppercase text-gold-light">
                 {copy.hero.eyebrow}
               </p>
@@ -89,7 +89,7 @@ export function HeroSection({
             </Reveal>
 
             {/* Primary WhatsApp CTA (Official GlassButton + CSS fallback) + Secondary Maps CTA */}
-            <Reveal staggerIndex={1} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Reveal immediate staggerIndex={1} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <GlassSafe
                 className="w-full sm:w-auto"
                 enabled={canUseWebGLGlass}
@@ -134,15 +134,15 @@ export function HeroSection({
             </Reveal>
           </div>
 
-          {/* Real Bottles Showcase: refined editorial frame, soft golden back-glow, gentle scroll float & liquid-glass badge */}
+          {/* Real Bottles Showcase: refined editorial frame, soft golden back-glow, gentle scroll float & frosted badge */}
           <div className="lg:col-span-5">
-            <Reveal staggerIndex={2}>
+            <Reveal immediate staggerIndex={2}>
               <div ref={photoFrameRef} className={enableParallax ? 'will-change-transform' : undefined}>
                 <figure className="relative mx-auto max-w-[335px] sm:max-w-[385px] lg:ms-auto lg:me-0 lg:max-w-[405px]">
-                  {/* Soft warm golden back-glow behind the bottles */}
+                  {/* Soft warm golden back-glow behind the bottles (desktop blur, mobile uses radial gradient without 48px Gaussian filter) */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-6 rounded-[40px] blur-3xl"
+                    className="pointer-events-none absolute -inset-6 hidden rounded-[40px] blur-3xl md:block"
                     style={{
                       background:
                         'radial-gradient(circle at 50% 45%, rgba(216, 172, 82, 0.24) 0%, rgba(184, 138, 46, 0.08) 50%, transparent 78%)',
@@ -155,7 +155,7 @@ export function HeroSection({
                         src={asset('assets/images/hero-bottles.webp')}
                         alt={copy.hero.photoCaption}
                         width={576}
-                        height={1024}
+                        height={720}
                         loading="eager"
                         fetchPriority="high"
                         decoding="async"

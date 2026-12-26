@@ -1,4 +1,12 @@
 @import "tailwindcss";
+@source not "../motion";
+@source not "../design-system";
+@source not "../scripts";
+@source not "./components/liquid-glass/glass-accordion.tsx";
+@source not "./components/liquid-glass/glass-card.tsx";
+@source not "./components/liquid-glass/glass-badge.tsx";
+@source not "./components/liquid-glass/glass-counter.tsx";
+@source not "./components/liquid-glass/glass-tab-bar.tsx";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
@@ -129,14 +137,16 @@
   }
 }
 
-.hero-halo-primary {
-  animation: hero-amber-breathe 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  will-change: transform, opacity;
-}
+@media (min-width: 768px) {
+  .hero-halo-primary {
+    animation: hero-amber-breathe 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
 
-.hero-halo-secondary {
-  animation: hero-amber-breathe-alt 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  will-change: transform, opacity;
+  .hero-halo-secondary {
+    animation: hero-amber-breathe-alt 18s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+  }
 }
 
 /* ==========================================================================
@@ -186,10 +196,5 @@ html[dir="rtl"] [class*="tracking-"] {
 
   section[id] {
     scroll-margin-top: 5rem;
-  }
-
-  .section-defer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
   }
 }

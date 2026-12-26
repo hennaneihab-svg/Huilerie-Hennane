@@ -18,13 +18,18 @@ export function FaqSection({ copy }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="section-defer dark relative overflow-hidden border-t border-hairline-dark bg-olive py-[var(--spacing-section)] text-linen"
+      className="dark relative overflow-hidden border-t border-hairline-dark bg-olive py-[var(--spacing-section)] text-linen"
     >
-      {/* Subtle photographic olive backdrop */}
-      <div
+      {/* Subtle lazy-loaded photographic olive backdrop */}
+      <img
+        src={asset('assets/images/product-detail.webp')}
+        alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15"
-        style={{ backgroundImage: `url('${asset('assets/images/product-detail.webp')}')` }}
+        width={768}
+        height={768}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-15"
       />
       <div
         aria-hidden="true"
