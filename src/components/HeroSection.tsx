@@ -11,11 +11,6 @@ const GlassButton = lazy(() =>
     default: m.GlassButton,
   }))
 );
-const GlassCard = lazy(() =>
-  import('@/components/liquid-glass/glass-card').then((m) => ({
-    default: m.GlassCard,
-  }))
-);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -96,6 +91,7 @@ export function HeroSection({
             {/* Primary WhatsApp CTA (Official GlassButton + CSS fallback) + Secondary Maps CTA */}
             <Reveal staggerIndex={1} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <GlassSafe
+                className="w-full sm:w-auto"
                 enabled={canUseWebGLGlass}
                 fallback={
                   <a
@@ -171,27 +167,11 @@ export function HeroSection({
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11160F]/82 via-transparent to-[#11160F]/15"
                       />
 
-                      {/* Semi-transparent liquid-glass floating badge (dot removed per micro-fix #1) */}
+                      {/* Semi-transparent frosted glass floating badge (pure CSS glass, dot removed) */}
                       <div className="dark absolute inset-x-3.5 bottom-3.5">
-                        <GlassSafe
-                          enabled={canUseWebGLGlass}
-                          fallback={
-                            <div className="flex items-center justify-center rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen backdrop-blur-md">
-                              <span>{copy.hero.photoBadge}</span>
-                            </div>
-                          }
-                        >
-                          <GlassCard
-                            surface="frosted"
-                            tintAmount="clear"
-                            tintColor="#11160f8f"
-                            className="rounded-full border border-linen/20 px-4 py-2.5"
-                          >
-                            <div className="flex items-center justify-center text-xs font-semibold text-linen">
-                              <span>{copy.hero.photoBadge}</span>
-                            </div>
-                          </GlassCard>
-                        </GlassSafe>
+                        <div className="flex items-center justify-center rounded-full border border-linen/25 bg-[#11160F]/68 px-4 py-2.5 text-xs font-semibold text-linen shadow-[0_12px_30px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
+                          <span>{copy.hero.photoBadge}</span>
+                        </div>
                       </div>
                     </div>
                   </div>

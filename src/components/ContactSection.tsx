@@ -69,13 +69,14 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
             </a>
 
             <GlassSafe
+              className="w-full sm:w-auto"
               enabled={canUseWebGLGlass}
               fallback={
                 <a
                   href={BUSINESS.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-linen/30 bg-olive-deep/80 px-5 py-3 text-sm font-medium text-linen backdrop-blur-md transition-colors duration-200 hover:border-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-linen/30 bg-olive-deep/80 px-5 py-3 text-sm font-medium text-linen backdrop-blur-md transition-colors duration-200 hover:border-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
                 >
                   <MapPin className="h-4 w-4 shrink-0 text-gold-light" strokeWidth={1.6} aria-hidden="true" />
                   <span>{copy.contact.mapsDirectCta}</span>
@@ -219,6 +220,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline-dark px-4 py-3.5 text-xs">
                 <span className="font-medium text-linen/85">{copy.contact.addressValue}</span>
                 <GlassSafe
+                  className="inline-flex"
                   enabled={canUseWebGLGlass}
                   fallback={
                     <a

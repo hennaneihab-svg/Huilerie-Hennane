@@ -10,11 +10,6 @@ const GlassButton = lazy(() =>
     default: m.GlassButton,
   }))
 );
-const GlassCard = lazy(() =>
-  import('@/components/liquid-glass/glass-card').then((m) => ({
-    default: m.GlassCard,
-  }))
-);
 
 const asset = (relativePath: string) => `${import.meta.env.BASE_URL}${relativePath}`;
 
@@ -38,14 +33,14 @@ export function OffersSection({
   const sectionRef = useRef<HTMLElement>(null);
   const bgImgRef = useRef<HTMLDivElement>(null);
 
-  // Viewport-gated 60fps scroll-linked GPU parallax + gentle scale(1 -> 1.06) drift (zero React setState)
+  // Isolated GPU-only parallax (`translate3d` ONLY — zero `scale`, zero `opacity`, zero `useState`)
   useEffect(() => {
     const section = sectionRef.current;
     const bg = bgImgRef.current;
     if (!section || !bg) return;
 
     if (prefersReducedMotion) {
-      bg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      bg.style.transform = 'translate3d(0, 0, 0)';
       return;
     }
 
@@ -57,9 +52,8 @@ export function OffersSection({
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || 800;
       const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-      const translateY = (progress - 0.5) * 48;
-      const scale = 1.0 + progress * 0.06;
-      bg.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      const translateY = (progress - 0.5) * 44;
+      bg.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
     };
 
     const onScroll = () => {
@@ -75,7 +69,7 @@ export function OffersSection({
           rafId = window.requestAnimationFrame(update);
         }
       },
-      { rootMargin: '200px 0px 200px 0px' }
+      { rootMargin: '250px 0px 250px 0px' }
     );
 
     observer.observe(section);
@@ -88,15 +82,27 @@ export function OffersSection({
     };
   }, [prefersReducedMotion]);
 
-  const renderCardBody = (offer: OfferItem) => {
+  const renderCard = (offer: OfferItem) => {
     const isFeatured = Boolean(offer.featured);
     const FormatIcon = OFFER_ICONS[offer.id];
     const waUrl = buildWhatsAppUrl(offer.whatsappMessage);
 
     return (
-      <div className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-7">
-        <div>
-          {/* Top bar: format icon + crisp full-width static liquid-glass badge on featured offer (micro-fix #2) + volume pill */}
+      <article
+        className={`relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-6 backdrop-blur-[14px] backdrop-saturate-150 transition-transform duration-200 ease-out hover:-translate-y-0.5 sm:p-7 ${
+          isFeatured
+            ? 'border border-gold/75 bg-[rgba(18,24,16,0.52)] shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)] ring-1 ring-gold/25'
+            : 'border border-linen/22 bg-[rgba(15,20,13,0.48)] shadow-[0_20px_50px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.12)]'
+        }`}
+      >
+        {/* Subtle top CSS glass reflection sheen (zero WebGL overhead) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent"
+        />
+
+        <div className="relative z-10">
+          {/* Top bar: format icon + crisp static CSS badge on featured offer + volume pill */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-linen/20 pb-4">
             <div className="flex items-center gap-2.5">
               <span
@@ -110,25 +116,9 @@ export function OffersSection({
               </span>
 
               {isFeatured ? (
-                <GlassSafe
-                  enabled={canUseWebGLGlass}
-                  fallback={
-                    <span className="inline-flex h-6.5 items-center whitespace-nowrap rounded-full bg-gold px-3.5 text-[11px] font-semibold text-ink">
-                      {offer.badge}
-                    </span>
-                  }
-                >
-                  <GlassCard
-                    surface="frosted"
-                    tintAmount="clear"
-                    tintColor="#B88A2Ef0"
-                    className="inline-flex h-6.5 items-center rounded-full border border-gold-light/55 px-3.5"
-                  >
-                    <span className="whitespace-nowrap text-[11px] font-semibold leading-none text-ink">
-                      {offer.badge}
-                    </span>
-                  </GlassCard>
-                </GlassSafe>
+                <span className="inline-flex h-6.5 items-center whitespace-nowrap rounded-full border border-gold-light/60 bg-gold px-3.5 text-[11px] font-semibold leading-none text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+                  {offer.badge}
+                </span>
               ) : (
                 <span className="text-xs font-semibold uppercase tracking-wide text-gold-light">
                   {offer.badge}
@@ -163,8 +153,8 @@ export function OffersSection({
           </ul>
         </div>
 
-        {/* Official GlassButton WhatsApp CTA — guaranteed single line */}
-        <div className="mt-7 pt-2">
+        {/* Official liquid-glass GlassButton WhatsApp CTA — zero nested WebGL */}
+        <div className="relative z-10 mt-7 pt-2">
           <GlassSafe
             enabled={canUseWebGLGlass}
             fallback={
@@ -202,7 +192,7 @@ export function OffersSection({
             </GlassButton>
           </GlassSafe>
         </div>
-      </div>
+      </article>
     );
   };
 
@@ -212,14 +202,14 @@ export function OffersSection({
       id="offres"
       className="dark relative overflow-hidden border-y border-hairline-dark bg-[#0F140D] py-[var(--spacing-section)] text-linen"
     >
-      {/* Full-bleed Nano Banana pure golden olive oil ribbon (optimized WebP 68KB) with smooth 60fps scroll-linked motion */}
+      {/* Isolated paint-contained parallax layer (`contain: strict`, `translate3d` only, zero `scale`/`opacity` mutation) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="pointer-events-none absolute inset-0 overflow-hidden [contain:strict]"
       >
         <div
           ref={bgImgRef}
-          className="h-full w-full bg-cover bg-center opacity-95 will-change-transform"
+          className="absolute -inset-x-0 -inset-y-8 bg-cover bg-center will-change-transform"
           style={{
             backgroundImage: `url('${asset('images/offers-oil-bg.webp')}')`,
           }}
@@ -247,46 +237,13 @@ export function OffersSection({
           </div>
         </Reveal>
 
-        {/* Balanced, airy 3-column translucent liquid-glass cards with unified 80ms stagger */}
+        {/* Balanced 3-column translucent CSS glass cards + 3 real liquid-glass CTA buttons */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-7">
-          {copy.offers.items.map((offer, idx) => {
-            const isFeatured = Boolean(offer.featured);
-            return (
-              <Reveal key={offer.id} staggerIndex={idx + 1} className="h-full">
-                <article className="relative h-full">
-                  {/* Sibling GlassCard layer paused off-screen via IntersectionObserver(rootMargin: 200px) */}
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                    <GlassSafe
-                      className="h-full w-full"
-                      enabled={canUseWebGLGlass}
-                      fallback={
-                        <div
-                          className={`h-full w-full rounded-[26px] backdrop-blur-[18px] backdrop-saturate-150 ${
-                            isFeatured
-                              ? 'border border-gold/75 bg-[#0F140D]/52 shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-gold/30'
-                              : 'border border-linen/22 bg-[#0F140D]/48 shadow-[0_20px_50px_rgba(0,0,0,0.38)]'
-                          }`}
-                        />
-                      }
-                    >
-                      <GlassCard
-                        surface="frosted"
-                        tintAmount="clear"
-                        tintColor={isFeatured ? '#1218106e' : '#0F140D66'}
-                        className={`h-full w-full rounded-[26px] ${
-                          isFeatured
-                            ? 'border border-gold/75 ring-1 ring-gold/30'
-                            : 'border border-linen/22'
-                        }`}
-                      />
-                    </GlassSafe>
-                  </div>
-
-                  {renderCardBody(offer)}
-                </article>
-              </Reveal>
-            );
-          })}
+          {copy.offers.items.map((offer, idx) => (
+            <Reveal key={offer.id} staggerIndex={idx + 1} className="h-full">
+              {renderCard(offer)}
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

@@ -61,7 +61,13 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
     {
       value: 'fr' as const,
       label: (
-        <span className={lang === 'fr' ? 'text-ink' : 'text-linen'}>
+        <span
+          className={
+            lang === 'fr'
+              ? 'text-ink'
+              : 'text-linen group-data-[scrolled=true]:text-ink'
+          }
+        >
           FR
         </span>
       ),
@@ -69,7 +75,13 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
     {
       value: 'ar' as const,
       label: (
-        <span className={lang === 'ar' ? 'text-ink' : 'text-linen'}>
+        <span
+          className={
+            lang === 'ar'
+              ? 'text-ink'
+              : 'text-linen group-data-[scrolled=true]:text-ink'
+          }
+        >
           عربي
         </span>
       ),

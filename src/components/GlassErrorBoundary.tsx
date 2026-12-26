@@ -8,62 +8,6 @@ import {
   type ReactNode,
 } from 'react';
 
-// Shared singleton scroll-activity detector (1 single passive listener for the entire page)
-let scrolling = false;
-let scrollTimer = 0;
-const scrollListeners = new Set<() => void>();
-
-function notifyScrollListeners() {
-  for (const listener of scrollListeners) {
-    listener();
-  }
-}
-
-function handleWindowScroll() {
-  if (!scrolling) {
-    scrolling = true;
-    notifyScrollListeners();
-  }
-  if (scrollTimer) {
-    window.clearTimeout(scrollTimer);
-  }
-  scrollTimer = window.setTimeout(() => {
-    scrollTimer = 0;
-    scrolling = false;
-    notifyScrollListeners();
-  }, 150);
-}
-
-/**
- * Returns `true` while the user is actively scrolling, then resets to `false`
- * 150ms after scroll stops. Used to pause `live` WebGL DOM re-captures during scroll.
- */
-export function useIsScrolling(): boolean {
-  const [isScrolling, setIsScrolling] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const onChange = () => setIsScrolling(scrolling);
-    if (scrollListeners.size === 0) {
-      window.addEventListener('scroll', handleWindowScroll, { passive: true });
-    }
-    scrollListeners.add(onChange);
-    return () => {
-      scrollListeners.delete(onChange);
-      if (scrollListeners.size === 0) {
-        window.removeEventListener('scroll', handleWindowScroll);
-        if (scrollTimer) {
-          window.clearTimeout(scrollTimer);
-          scrollTimer = 0;
-        }
-        scrolling = false;
-      }
-    };
-  }, []);
-
-  return isScrolling;
-}
-
 interface GlassErrorBoundaryProps {
   fallback: ReactNode;
   children: ReactNode;
@@ -103,18 +47,18 @@ interface GlassSafeProps {
   enabled: boolean;
   fallback: ReactNode;
   children: ReactNode;
-  /** Keep mounted without viewport gating (for always-visible fixed headers). */
+  /** Mount immediately after hydration without waiting for IntersectionObserver. */
   alwaysActive?: boolean;
-  /** Optional class on the IntersectionObserver wrapper (e.g. `h-full w-full`). */
+  /** Layout class on the IntersectionObserver wrapper (must have a layout box, never `contents`). */
   className?: string;
 }
 
 /**
- * Progressive, viewport-aware WebGL2 wrapper:
+ * Progressive, mount-once WebGL2 wrapper:
  * 1. Renders the CSS fallback during SSR and initial hydration (zero hydration mismatches).
- * 2. Uses IntersectionObserver (`rootMargin: '200px'`) to pause/unmount off-screen WebGL2
- *    views so only visible `liquid-glass` controls run in `requestAnimationFrame`.
- * 3. Wraps lazy-loaded WebGL2 chunks in Suspense + ErrorBoundary for instant first paint.
+ * 2. Defers off-screen first mount via IntersectionObserver (`once: true`, disconnects immediately),
+ *    so WebGL views are NEVER repeatedly destroyed and recreated during scroll.
+ * 3. Wraps lazy-loaded WebGL2 chunks in Suspense + ErrorBoundary.
  */
 export function GlassSafe({
   enabled,
@@ -124,34 +68,35 @@ export function GlassSafe({
   className,
 }: GlassSafeProps) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(alwaysActive);
+  const [mounted, setMounted] = useState(alwaysActive);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || mounted) return;
     if (alwaysActive) {
-      setInView(true);
+      setMounted(true);
       return;
     }
     const el = hostRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
+      setMounted(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        setInView(entry.isIntersecting);
+        if (entries[0]?.isIntersecting) {
+          setMounted(true);
+          observer.disconnect();
+        }
       },
-      { rootMargin: '200px 0px 200px 0px', threshold: 0 }
+      { rootMargin: '250px 0px 250px 0px', threshold: 0 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [enabled, alwaysActive]);
+  }, [enabled, alwaysActive, mounted]);
 
-  const active = enabled && inView;
+  const active = enabled && mounted;
 
   if (alwaysActive) {
     if (!active) return <>{fallback}</>;
@@ -163,7 +108,7 @@ export function GlassSafe({
   }
 
   return (
-    <div ref={hostRef} className={className ?? 'contents'}>
+    <div ref={hostRef} className={className ?? 'block w-full'}>
       {active ? (
         <GlassErrorBoundary fallback={fallback}>
           <Suspense fallback={fallback}>{children}</Suspense>
