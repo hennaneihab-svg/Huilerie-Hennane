@@ -1,0 +1,14 @@
+{
+  "name": "huilerie-hennane-motion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:hero": "node render.mjs --only=hero",
+    "render:promo": "node render.mjs --only=promo"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.52.0"
+  }
+}

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121810;
+        color: #f7f4ee;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121810;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ar-title {
+        font-family: 'Amiri', serif;
+        direction: rtl;
+        font-weight: 700;
+      }
+      .ar-body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        direction: rtl;
+        font-weight: 500;
+      }
+      .fr-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .eyebrow {
+        font-size: 22px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .hairline-gold {
+        width: 110px;
+        height: 2px;
+        background: #b88a2e;
+      }
+
+      /* SCENE 1: 1970 SABRA */
+      .s1-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        filter: contrast(1.06) brightness(0.55);
+      }
+      .s1-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(18, 24, 16, 0.85) 0%, rgba(18, 24, 16, 0.35) 45%, rgba(18, 24, 16, 0.92) 100%);
+      }
+      .s1-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 150px 84px 170px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+      }
+      .s1-logo {
+        height: 82px;
+        width: auto;
+      }
+      .s1-year {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 196px;
+        line-height: 0.92;
+        color: #f7f4ee;
+        letter-spacing: -0.04em;
+      }
+
+      /* SCENE 2: MEULE EN PIERRE & SCOURTINS (LIGHT TERROIR EDITORIAL) */
+      .s2 {
+        background: linear-gradient(180deg, #f7f4ee 0%, #efe9dd 100%);
+        color: #1c1e19;
+      }
+      .s2-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 160px 84px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+
+      /* SCENE 3: EXTRACTION A FROID */
+      .s3-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        filter: brightness(0.68) contrast(1.05);
+      }
+      .s3-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(18, 24, 16, 0.78) 0%, rgba(18, 24, 16, 0.25) 46%, rgba(18, 24, 16, 0.92) 100%);
+      }
+      .s3-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 160px 84px 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        gap: 22px;
+      }
+
+      /* SCENE 4: HUILE PURE DU MOULIN (REAL BOTTLES) */
+      .s4 {
+        background: radial-gradient(circle at 50% 35%, #243321 0%, #121810 72%);
+      }
+      .s4-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 120px 84px 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        text-align: center;
+      }
+      .s4-frame {
+        width: 760px;
+        height: 980px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(216, 172, 82, 0.35);
+        box-shadow: 0 36px 80px rgba(0, 0, 0, 0.45);
+      }
+      .s4-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .pill {
+        border: 1px solid rgba(216, 172, 82, 0.4);
+        background: rgba(27, 39, 24, 0.85);
+        color: #f7f4ee;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      /* SCENE 5: SIGNATURE & WHATSAPP */
+      .s5 {
+        background: radial-gradient(circle at 50% 42%, #243321 0%, #121810 70%);
+      }
+      .s5-content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        padding: 200px 84px 190px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 28px;
+      }
+      .wa-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #b88a2e;
+        color: #1c1e19;
+        padding: 24px 52px;
+        border-radius: 999px;
+        font-size: 36px;
+        font-weight: 700;
+        margin-top: 22px;
+      }
+      .progress-bar {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 6px;
+        background: #b88a2e;
+        z-index: 40;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <!-- SCENE 1: 1970 SABRA (0.0s - 3.8s) -->
+      <section class="scene" id="s1">
+        <img class="s1-photo" id="img-history" alt="" />
+        <div class="s1-scrim"></div>
+        <div class="s1-content">
+          <div id="s1-top" style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+            <img class="s1-logo" id="logo-s1" alt="" />
+            <p class="eyebrow" style="color:#D8AC52;">Sabra · Wilaya de Tlemcen</p>
+          </div>
+          <div id="s1-mid" style="display:flex;flex-direction:column;align-items:center;gap:22px;">
+            <div class="s1-year">1970</div>
+            <div class="hairline-gold"></div>
+            <h1 class="fr-title" style="font-size:56px;color:#F7F4EE;line-height:1.12;">
+              Moulin familial à Sabra
+            </h1>
+            <p class="ar-title" style="font-size:54px;color:#D8AC52;line-height:1.25;">
+              معصرة هنان بصبرة منذ 1970
+            </p>
+          </div>
+          <p id="s1-foot" style="font-size:26px;color:rgba(247,244,238,0.78);letter-spacing:0.06em;">
+            Trois générations de meuniers
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 2: MEULE EN PIERRE & SCOURTINS (3.8s - 8.0s) -->
+      <section class="scene s2" id="s2">
+        <div class="s2-content">
+          <div id="s2-top" style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+            <p class="eyebrow" style="color:#825D15;">Savoir-faire traditionnel</p>
+            <h2 class="fr-title" style="font-size:74px;color:#1C1E19;line-height:1.06;">
+              Meule en pierre<br />&amp; scourtins
+            </h2>
+            <p class="ar-title" style="font-size:60px;color:#2D3E29;margin-top:8px;">
+              الرحى الحجرية والشوامي
+            </p>
+          </div>
+
+          <svg width="640" height="640" viewBox="0 0 640 640" fill="none">
+            <g id="s2-wheel" transform="rotate(0 320 320)">
+              <circle cx="320" cy="320" r="290" stroke="#2D3E29" stroke-width="2.5" stroke-opacity="0.35" />
+              <circle cx="320" cy="320" r="236" stroke="#B88A2E" stroke-width="2" stroke-dasharray="10 14" />
+              <circle cx="320" cy="320" r="170" stroke="#2D3E29" stroke-width="2" stroke-opacity="0.55" />
+              <circle cx="320" cy="320" r="64" fill="#2D3E29" fill-opacity="0.1" stroke="#2D3E29" stroke-width="2.5" />
+              <g stroke="#2D3E29" stroke-opacity="0.38" stroke-width="2">
+                <line x1="320" y1="30" x2="320" y2="145" />
+                <line x1="320" y1="495" x2="320" y2="610" />
+                <line x1="30" y1="320" x2="145" y2="320" />
+                <line x1="495" y1="320" x2="610" y2="320" />
+                <line x1="115" y1="115" x2="196" y2="196" />
+                <line x1="444" y1="444" x2="525" y2="525" />
+                <line x1="525" y1="115" x2="444" y2="196" />
+                <line x1="196" y1="444" x2="115" y2="525" />
+              </g>
+            </g>
+          </svg>
+
+          <div id="s2-foot" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="hairline-gold"></div>
+            <p style="font-size:30px;color:#1C1E19;font-weight:600;">
+              Broyage lent · Pressage hydraulique
+            </p>
+            <p class="ar-body" style="font-size:30px;color:#4E5348;">
+              طحن هادئ على البارد · عصر هيدروليكي تقليدي
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: EXTRACTION A FROID (8.0s - 12.2s) -->
+      <section class="scene" id="s3">
+        <img class="s3-photo" id="img-oil" alt="" />
+        <div class="s3-scrim"></div>
+        <div class="s3-content" id="s3-text">
+          <p class="eyebrow" style="color:#D8AC52;">Pureté &amp; Polyphénols</p>
+          <h2 class="fr-title" style="font-size:82px;color:#F7F4EE;line-height:1.05;">
+            Extraction à froid
+          </h2>
+          <p class="ar-title" style="font-size:66px;color:#D8AC52;line-height:1.2;">
+            عصر على البارد
+          </p>
+          <div class="hairline-gold" style="margin:12px 0;"></div>
+          <p style="font-size:30px;color:#F7F4EE;max-width:860px;line-height:1.45;">
+            Sans eau chaude. Décantation naturelle en cuve, sans filtration chimique.
+          </p>
+          <p class="ar-body" style="font-size:30px;color:rgba(247,244,238,0.88);max-width:860px;line-height:1.5;">
+            دون ماء ساخن، ترسيب طبيعي في الأحواض دون تصفية كيميائية.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 4: HUILE PURE DU MOULIN (12.2s - 16.2s) -->
+      <section class="scene s4" id="s4">
+        <div class="s4-content">
+          <div id="s4-top" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <p class="eyebrow" style="color:#D8AC52;">Récolte en cours · Vente directe</p>
+            <h2 class="fr-title" style="font-size:68px;color:#F7F4EE;line-height:1.06;">
+              Huile d'olive pure du moulin
+            </h2>
+            <p class="ar-title" style="font-size:56px;color:#D8AC52;">
+              زيت زيتون صافي مباشرة من المعصرة
+            </p>
+          </div>
+
+          <div class="s4-frame" id="s4-frame">
+            <img id="img-bottles" alt="" />
+          </div>
+
+          <div id="s4-pills" class="pill-row">
+            <span class="pill">1 L · 5 L</span>
+            <span class="pill">Gros volumes 20 L+</span>
+            <span class="pill ar-body">عصر للفلاحين</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: SIGNATURE & WHATSAPP (16.2s - 20.0s, clean hold 18.3s - 20.0s) -->
+      <section class="scene s5" id="s5">
+        <div class="s5-content" id="s5-wrap">
+          <img id="logo-s5" style="height:150px;width:auto;" alt="" />
+          <div class="hairline-gold" style="margin:8px 0;"></div>
+          <h2 class="fr-title" style="font-size:82px;color:#F7F4EE;line-height:1.05;">
+            Huilerie Hennane
+          </h2>
+          <p class="ar-title" style="font-size:68px;color:#D8AC52;line-height:1.2;">
+            معصرة هنان
+          </p>
+
+          <div class="wa-pill">
+            <span>WhatsApp</span>
+            <span style="opacity:0.45;">·</span>
+            <span dir="ltr">043 53 17 32</span>
+          </div>
+
+          <p style="font-size:28px;color:#F7F4EE;margin-top:18px;font-weight:500;">
+            Rue Sebih Ahmed, Sabra, Wilaya de Tlemcen
+          </p>
+          <p class="ar-body" style="font-size:28px;color:rgba(247,244,238,0.82);">
+            صبرة، ولاية تلمسان · من السبت إلى الخميس
+          </p>
+          <p style="font-size:26px;color:#D8AC52;letter-spacing:0.08em;margin-top:6px;">
+            @huilerie_hennane
+          </p>
+        </div>
+      </section>
+
+      <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <script>
+      const TOTAL = 20.0;
+
+      function clamp01(x) {
+        return Math.max(0, Math.min(1, x));
+      }
+      function easeOutCubic(x) {
+        const t = clamp01(x);
+        return 1 - Math.pow(1 - t, 3);
+      }
+      function easeInOut(x) {
+        const t = clamp01(x);
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      window.setAssets = (assets) => {
+        document.getElementById('logo-s1').src = assets.logoWhite;
+        document.getElementById('logo-s5').src = assets.logoWhite;
+        document.getElementById('img-history').src = assets.history;
+        document.getElementById('img-oil').src = assets.oil;
+        document.getElementById('img-bottles').src = assets.bottles;
+      };
+
+      function showScene(id, active, opacity, clipInset = null) {
+        const el = document.getElementById(id);
+        el.style.opacity = active ? opacity.toFixed(4) : '0';
+        el.style.clipPath = clipInset || 'none';
+      }
+
+      window.renderAt = (t) => {
+        document.getElementById('progress').style.width = `${(clamp01(t / TOTAL) * 100).toFixed(3)}%`;
+
+        // Scene 1: 0.0 - 3.8s
+        if (t < 4.2) {
+          const p = clamp01(t / 3.8);
+          const enter = easeOutCubic(t / 0.55);
+          showScene('s1', true, 1);
+          document.getElementById('img-history').style.transform = `scale(${(1.1 - p * 0.08).toFixed(4)})`;
+          document.getElementById('s1-mid').style.transform = `translate3d(0, ${((1 - enter) * 34).toFixed(1)}px, 0)`;
+          document.getElementById('s1-mid').style.opacity = enter.toFixed(4);
+          document.getElementById('s1-top').style.opacity = easeOutCubic((t - 0.1) / 0.5).toFixed(4);
+          document.getElementById('s1-foot').style.opacity = easeOutCubic((t - 0.45) / 0.5).toFixed(4);
+        } else {
+          showScene('s1', false, 0);
+        }
+
+        // Scene 2: 3.8 - 8.0s (advancing vertical matte wipe from bottom)
+        if (t >= 3.6 && t < 8.4) {
+          const local = t - 3.8;
+          const wipe = easeInOut((t - 3.6) / 0.45);
+          const insetTop = (1 - wipe) * 100;
+          showScene('s2', true, 1, insetTop > 0.05 ? `inset(${insetTop.toFixed(2)}% 0 0 0)` : 'none');
+          const rot = clamp01((t - 3.6) / 4.6) * 72;
+          document.getElementById('s2-wheel').setAttribute('transform', `rotate(${rot.toFixed(2)} 320 320)`);
+          const txtIn = easeOutCubic((local - 0.1) / 0.55);
+          document.getElementById('s2-top').style.opacity = txtIn.toFixed(4);
+          document.getElementById('s2-top').style.transform = `translate3d(0, ${((1 - txtIn) * 28).toFixed(1)}px, 0)`;
+          document.getElementById('s2-foot').style.opacity = easeOutCubic((local - 0.4) / 0.5).toFixed(4);
+        } else {
+          showScene('s2', false, 0);
+        }
+
+        // Scene 3: 8.0 - 12.2s (advancing horizontal seam wipe)
+        if (t >= 7.8 && t < 12.6) {
+          const local = t - 8.0;
+          const wipe = easeInOut((t - 7.8) / 0.45);
+          const insetRight = (1 - wipe) * 100;
+          showScene('s3', true, 1, insetRight > 0.05 ? `inset(0 ${insetRight.toFixed(2)}% 0 0)` : 'none');
+          const zoom = 1.03 + clamp01(local / 4.2) * 0.08;
+          document.getElementById('img-oil').style.transform = `scale(${zoom.toFixed(4)})`;
+          const txtIn = easeOutCubic((local - 0.12) / 0.55);
+          document.getElementById('s3-text').style.opacity = txtIn.toFixed(4);
+          document.getElementById('s3-text').style.transform = `translate3d(0, ${((1 - txtIn) * 32).toFixed(1)}px, 0)`;
+        } else {
+          showScene('s3', false, 0);
+        }
+
+        // Scene 4: 12.2 - 16.2s (framed authentic bottles)
+        if (t >= 12.0 && t < 16.6) {
+          const local = t - 12.2;
+          const fade = easeInOut((t - 12.0) / 0.4);
+          showScene('s4', true, fade);
+          const enter = easeOutCubic((local - 0.05) / 0.6);
+          const frameEl = document.getElementById('s4-frame');
+          frameEl.style.transform = `translate3d(0, ${((1 - enter) * 36).toFixed(1)}px, 0) scale(${(0.96 + enter * 0.04).toFixed(4)})`;
+          document.getElementById('img-bottles').style.transform = `scale(${(1.0 + clamp01(local / 4.0) * 0.05).toFixed(4)})`;
+          document.getElementById('s4-top').style.opacity = enter.toFixed(4);
+          document.getElementById('s4-pills').style.opacity = easeOutCubic((local - 0.35) / 0.5).toFixed(4);
+        } else {
+          showScene('s4', false, 0);
+        }
+
+        // Scene 5: 16.2 - 20.0s (clean stationary end hold from 18.2s to 20.0s)
+        if (t >= 16.0) {
+          const local = t - 16.2;
+          const fade = easeInOut((t - 16.0) / 0.45);
+          showScene('s5', true, fade);
+          const settle = easeOutCubic((local - 0.05) / 0.75);
+          const wrap = document.getElementById('s5-wrap');
+          wrap.style.transform = `translate3d(0, ${((1 - settle) * 28).toFixed(1)}px, 0)`;
+          wrap.style.opacity = settle.toFixed(4);
+        } else {
+          showScene('s5', false, 0);
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Huilerie Hennane — Design System Tokens (Tailwind CSS v4)
+   Direction Artistique : Artisanal Editorial / Terroir Méditerranéen Authentique
+   Maison fondée dans les années 1970 — Sabra, Wilaya de Tlemcen, Algérie
+   ========================================================================== */
+
+@theme {
+  /* ------------------------------------------------------------------------
+     1. Palette Terroir — Contraste vérifié WCAG 2.1 AA/AAA (>= 4.5:1)
+     ------------------------------------------------------------------------ */
+  /* Surfaces claires (pierre / lin / sable) */
+  --color-linen: #F7F4EE;          /* Fond principal pierre/lin clair */
+  --color-sand: #EFE9DD;           /* Surfaces secondaires sable chaud */
+  --color-stone: #E4DCCB;          /* Bordures chaudes, surfaces tertiaires */
+  --color-parchment: #FBF9F5;      /* Cartes éditoriales subtiles */
+
+  /* Encres (charbon olive) */
+  --color-ink: #1C1E19;            /* Encre principale (15.31:1 sur lin, 13.91:1 sur sable) */
+  --color-ink-muted: #4E5348;      /* Encre secondaire (7.21:1 sur lin, 6.54:1 sur sable) */
+  --color-ink-subtle: #5B6054;     /* Métadonnées / légendes (5.89:1 sur lin, 5.35:1 sur sable) */
+
+  /* Accent primaire — Vert olivier profond */
+  --color-olive: #2D3E29;          /* Accent primaire (10.44:1 sur lin, 9.48:1 sur sable) */
+  --color-olive-hover: #233120;    /* État survol bouton olivier */
+  --color-olive-deep: #1B2718;     /* Surface sombre intermédiaire (14.17:1 avec lin) */
+  --color-olive-night: #121810;    /* Canvas sombre éditorial Hero/Footer (16.44:1 avec lin) */
+
+  /* Accent secondaire — Or huile d'olive */
+  --color-gold: #B88A2E;           /* Or principal : fonds CTA (5.37:1 avec ink), bordures, texte sur olive-night (5.77:1) */
+  --color-gold-hover: #9E7423;     /* État survol or */
+  --color-gold-ink: #825D15;       /* Or accessible pour petits textes sur lin (5.43:1) & sable (4.93:1) */
+  --color-gold-light: #D8AC52;     /* Or lumineux sur fond olive (#2D3E29 : 5.43:1, #121810 : 8.54:1) */
+
+  /* Bordures & états sémantiques */
+  --color-hairline: #D8CFBE;       /* Filets éditoriaux sur fond clair */
+  --color-hairline-dark: #2F3C2B;  /* Filets éditoriaux sur fond sombre */
+  --color-terracotta: #8F3B27;     /* Erreurs / alertes chaudes (7.02:1 sur lin) */
+
+  /* ------------------------------------------------------------------------
+     2. Typographie Bilingue FR (LTR) + AR (RTL)
+     ------------------------------------------------------------------------ */
+  --font-display-fr: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans-fr: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display-ar: "Amiri", "Traditional Arabic", serif;
+  --font-sans-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  /* Familles actives (basculent automatiquement en RTL via :root / html[dir="rtl"]) */
+  --font-display: var(--ds-font-display);
+  --font-sans: var(--ds-font-sans);
+
+  /* ------------------------------------------------------------------------
+     3. Échelle Typographique Fluide (360px -> 1920px+) via clamp()
+     ------------------------------------------------------------------------ */
+  --text-hero: clamp(2.5rem, 1.55rem + 4.2vw, 5.25rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.025em;
+
+  --text-h1: clamp(2.125rem, 1.5rem + 2.75vw, 3.75rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+  --text-h2--line-height: 1.14;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.3125rem, 1.125rem + 0.85vw, 1.875rem);
+  --text-h3--line-height: 1.24;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+
+  --text-body: clamp(0.96875rem, 0.94rem + 0.14vw, 1.0625rem);
+  --text-body--line-height: 1.7;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  --text-stat: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+
+  /* ------------------------------------------------------------------------
+     4. Conteneurs, Espacements, Rayons, Ombres & Motion
+     ------------------------------------------------------------------------ */
+  --container-editorial: 80rem;    /* max-w-7xl (1280px) maîtrisé sur 1440px / 1920px+ */
+  --container-reading: 42rem;      /* Mesure de lecture 65-72 caractères */
+
+  --spacing-section-sm: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --spacing-section: clamp(5rem, 3.5rem + 6vw, 9rem);
+
+  --radius-editorial: 0.25rem;     /* 4px — arêtes nettes, sobriété papier/pierre */
+  --radius-frame: 0.5rem;          /* 8px — cadres photo & champs */
+  --radius-pill: 9999px;           /* Boutons & tags subtils */
+
+  --shadow-editorial: 0 12px 32px -12px rgba(28, 30, 25, 0.12);
+  --shadow-photo: 0 24px 60px -20px rgba(18, 24, 16, 0.28);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 200ms;
+  --duration-reveal: 500ms;
+}
+
+/* ==========================================================================
+   Bascules typographiques automatiques FR (LTR) <-> AR (RTL)
+   ========================================================================== */
+:root {
+  --ds-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --ds-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"],
+[dir="rtl"] {
+  --ds-font-display: "Amiri", "Traditional Arabic", serif;
+  --ds-font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+/* En arabe RTL, supprimer le tracking large qui casserait la ligature des lettres */
+html[dir="rtl"] .tracking-eyebrow,
+html[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: 0;
+}
+
+/* Respect de la préférence utilisateur prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--ds-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #121810;
+        color: #f7f4ee;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(circle at 50% 48%, #1d2b1a 0%, #121810 68%, #0c110b 100%);
+        overflow: hidden;
+      }
+      .caustic {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+      .caustic-1 {
+        width: 1200px;
+        height: 1200px;
+        left: 360px;
+        top: -120px;
+        background: radial-gradient(
+          circle,
+          rgba(184, 138, 46, 0.22) 0%,
+          rgba(184, 138, 46, 0.06) 42%,
+          rgba(18, 24, 16, 0) 72%
+        );
+      }
+      .caustic-2 {
+        width: 960px;
+        height: 960px;
+        left: 640px;
+        top: 180px;
+        background: radial-gradient(
+          circle,
+          rgba(216, 172, 82, 0.16) 0%,
+          rgba(45, 62, 41, 0.08) 48%,
+          rgba(18, 24, 16, 0) 75%
+        );
+      }
+      .mill-rings {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1120px;
+        height: 1120px;
+        transform: translate(-50%, -50%);
+        opacity: 0.42;
+      }
+      .frame-lines {
+        position: absolute;
+        inset: 46px 64px;
+        border: 1px solid rgba(216, 172, 82, 0.14);
+        pointer-events: none;
+      }
+      .top-mark {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        opacity: 0.72;
+      }
+      .top-mark img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+      }
+      .top-mark span {
+        font-size: 14px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #d8ac52;
+        font-weight: 600;
+      }
+      .center-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 180px;
+      }
+      .beat-slot {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .beat {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+      .beat-eyebrow {
+        font-size: 16px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #d8ac52;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      .beat-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 86px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.06;
+        color: #f7f4ee;
+      }
+      .accent-rule {
+        width: 140px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d8ac52, transparent);
+        margin-top: 26px;
+      }
+      .bottom-ticker {
+        position: absolute;
+        bottom: 78px;
+        left: 120px;
+        right: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(247, 244, 238, 0.52);
+        font-weight: 500;
+      }
+      .dot {
+        color: #b88a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="caustic caustic-1" id="c1"></div>
+      <div class="caustic caustic-2" id="c2"></div>
+
+      <!-- Concentric stone-mill geometric motif (6-fold symmetric for exact 8s seamless loop) -->
+      <svg class="mill-rings" viewBox="0 0 1000 1000" fill="none">
+        <g id="mill-wheel" transform="rotate(0 500 500)">
+          <circle cx="500" cy="500" r="460" stroke="#D8AC52" stroke-opacity="0.22" stroke-width="1" />
+          <circle
+            cx="500"
+            cy="500"
+            r="390"
+            stroke="#D8AC52"
+            stroke-opacity="0.26"
+            stroke-width="1"
+            stroke-dasharray="8 16"
+          />
+          <circle cx="500" cy="500" r="300" stroke="#F7F4EE" stroke-opacity="0.12" stroke-width="1" />
+          <circle cx="500" cy="500" r="190" stroke="#D8AC52" stroke-opacity="0.18" stroke-width="1" />
+          <g stroke="#D8AC52" stroke-opacity="0.14" stroke-width="1">
+            <line x1="500" y1="40" x2="500" y2="180" />
+            <line x1="500" y1="820" x2="500" y2="960" />
+            <line x1="101" y1="270" x2="222" y2="340" />
+            <line x1="778" y1="660" x2="899" y2="730" />
+            <line x1="101" y1="730" x2="222" y2="660" />
+            <line x1="778" y1="340" x2="899" y2="270" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="frame-lines"></div>
+
+      <div class="top-mark">
+        <img id="brand-logo" alt="Huilerie Hennane" />
+        <span>Huilerie Hennane</span>
+      </div>
+
+      <main class="center-stage">
+        <div class="beat-slot">
+          <div class="beat" data-beat="0">
+            <div class="beat-eyebrow">Wilaya de Tlemcen · Algérie</div>
+            <div class="beat-title">Sabra · Tlemcen</div>
+          </div>
+          <div class="beat" data-beat="1">
+            <div class="beat-eyebrow">Trois générations au moulin</div>
+            <div class="beat-title">Depuis 1970</div>
+          </div>
+          <div class="beat" data-beat="2">
+            <div class="beat-eyebrow">Broyage lent à froid</div>
+            <div class="beat-title">Meule en pierre</div>
+          </div>
+          <div class="beat" data-beat="3">
+            <div class="beat-eyebrow">Décantation naturelle en cuve</div>
+            <div class="beat-title">Pressage sur scourtins</div>
+          </div>
+          <div class="beat" data-beat="4">
+            <div class="beat-eyebrow">Vente directe au moulin</div>
+            <div class="beat-title">Récolte en cours</div>
+          </div>
+        </div>
+        <div class="accent-rule" id="rule"></div>
+      </main>
+
+      <div class="bottom-ticker">
+        <span>Sabra <span class="dot">·</span> Tlemcen</span>
+        <span>Depuis 1970</span>
+        <span>Meule en pierre <span class="dot">·</span> Récolte en cours</span>
+      </div>
+    </div>
+
+    <script>
+      const DURATION = 8.0;
+      const BEATS = 5;
+      const BEAT_LEN = DURATION / BEATS; // 1.6s exact
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      window.setAssets = (assets) => {
+        document.getElementById('brand-logo').src = assets.logoWhite;
+      };
+
+      // Strictly periodic in t modulo DURATION (8.0s) for a mathematical seamless loop
+      window.renderAt = (tRaw) => {
+        const t = ((tRaw % DURATION) + DURATION) % DURATION;
+        const p = t / DURATION; // [0, 1)
+        const angle = 2 * Math.PI * p;
+
+        // Periodic caustics drift
+        const c1 = document.getElementById('c1');
+        const c2 = document.getElementById('c2');
+        c1.style.transform = `translate3d(${Math.sin(angle) * 90}px, ${Math.cos(angle) * 45}px, 0) scale(${1 + 0.06 * Math.sin(angle)})`;
+        c2.style.transform = `translate3d(${-Math.cos(angle) * 110}px, ${Math.sin(angle) * 55}px, 0) scale(${1 + 0.07 * Math.cos(angle)})`;
+
+        // 6-fold symmetric wheel rotates exactly 60 degrees over 8s => seamless loop
+        document.getElementById('mill-wheel').setAttribute('transform', `rotate(${(p * 60).toFixed(4)} 500 500)`);
+
+        // Accent rule subtle periodic breathing
+        const ruleScale = 0.86 + 0.28 * (0.5 - 0.5 * Math.cos(angle * BEATS));
+        document.getElementById('rule').style.transform = `scaleX(${ruleScale.toFixed(4)})`;
+
+        // 5 kinetic beats with smooth crossfade wrapping seamlessly around t = 0 / 8.0s
+        const nodes = document.querySelectorAll('.beat');
+        nodes.forEach((node, idx) => {
+          const center = idx * BEAT_LEN + BEAT_LEN * 0.5;
+          let d = t - center;
+          if (d > DURATION / 2) d -= DURATION;
+          if (d < -DURATION / 2) d += DURATION;
+
+          const half = BEAT_LEN * 0.5; // 0.8s
+          const fadeIn = smoothstep(-half - 0.14, -half + 0.34, d);
+          const fadeOut = 1 - smoothstep(half - 0.34, half + 0.14, d);
+          const opacity = Math.max(0, Math.min(1, fadeIn * fadeOut));
+
+          // Slow organic vertical glide (incoming rises 16px, outgoing lifts -12px)
+          const inShift = (1 - smoothstep(-half - 0.14, -half + 0.42, d)) * 18;
+          const outShift = smoothstep(half - 0.36, half + 0.14, d) * -14;
+          const y = inShift + outShift;
+          const blur = (1 - opacity) * 4;
+
+          node.style.opacity = opacity.toFixed(4);
+          node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+          node.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+        });
+      };
+    </script>
+  </body>
+</html>
