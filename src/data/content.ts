@@ -183,7 +183,7 @@ export const CONTENT_FR: SiteCopy = {
         'Décantation naturelle sans filtration chimique',
         'Vente directe au moulin à Sabra',
       ],
-      photoCaption: "Huile d'olive vierge pressée à froid sur meule en pierre à Sabra, Tlemcen",
+      photoCaption: 'Bouteilles 1 L et bidons 5 L conditionnés au moulin à Sabra',
       photoBadge: 'Récolte en cours · 1L & 5L',
     },
     process: {
