@@ -9,86 +9,102 @@
       rel="stylesheet"
     />
     <style>
-      /* Zero-Slop Sunlit Story (9:16): generous full-scene sunlit photography (NO cropped floating carafe!),
-         clean architectural typographic menu, balanced warm olive CTA bar with proper RTL alignment. */
+      /* Pub 03 — Feuillet de Maison Tlemcénien (9:16 Story & Reel · 1080x1920)
+         Photo unique cour de Tlemcen + zellige (zéro doublon), frises Khatam,
+         bandeau CTA Émeraude Zellige 100% Téléphone fixe 043 53 17 32. */
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
         width: 1080px; height: 1920px; overflow: hidden;
-        background: #F6F1E7; color: #1A2617;
+        background: #F6EFE0; color: #172419;
         font-family: 'Outfit', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       .canvas {
-        width: 1080px; height: 1920px;
-        background: linear-gradient(180deg, #FBF8F1 0%, #F1E9D9 100%);
-        padding: 230px 72px 260px;
+        position: relative; width: 1080px; height: 1920px;
+        background: linear-gradient(180deg, #F9F4E8 0%, #EDE1CB 100%);
+        padding: 230px 70px 255px;
         display: flex; flex-direction: column; justify-content: space-between;
       }
-      .head { display: flex; align-items: flex-end; justify-content: space-between; }
+      .khatam {
+        width: 100%; height: 24px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24' fill='none'%3E%3Cline x1='0' y1='1' x2='40' y2='1' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.5'/%3E%3Cline x1='0' y1='23' x2='40' y2='23' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.5'/%3E%3Crect x='14.5' y='6.5' width='11' height='11' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.75'/%3E%3Crect x='14.5' y='6.5' width='11' height='11' transform='rotate(45 20 12)' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.75'/%3E%3Cline x1='0' y1='12' x2='12' y2='12' stroke='%23B98A2E' stroke-width='0.8' stroke-opacity='0.55'/%3E%3Cline x1='28' y1='12' x2='40' y2='12' stroke='%23B98A2E' stroke-width='0.8' stroke-opacity='0.55'/%3E%3Cpath d='M20 9.8 L22.2 12 L20 14.2 L17.8 12 Z' fill='%239E3B26' fill-opacity='0.85'/%3E%3C/svg%3E");
+        background-repeat: repeat-x; background-position: center;
+        transform-origin: center;
+      }
+      .head { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 12px; }
       .kicker {
-        font-size: 16px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
-        color: #8A6318; margin-bottom: 8px;
+        font-size: 15px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+        color: #8A6318; margin-bottom: 6px;
       }
       .title-fr {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 60px; font-weight: 700; line-height: 1.02; color: #1A2617;
+        font-size: 60px; font-weight: 700; line-height: 1.02; color: #172419;
       }
+      .title-fr em { font-style: italic; font-weight: 600; color: #123828; }
       .title-ar {
-        font-family: 'Amiri', serif; font-size: 46px; font-weight: 700;
-        line-height: 1.1; letter-spacing: 0; color: #8A6318; text-align: right;
+        font-family: 'Amiri', serif; font-size: 50px; font-weight: 700;
+        line-height: 1.1; letter-spacing: 0; color: #9E3B26; text-align: right;
       }
-      /* Generous 590px tall frame showing BOTH hand + carafe + golden stream + ceramic bowl cleanly */
       .photo-strip {
-        width: 100%; height: 590px; overflow: hidden;
-        border-top: 2.5px solid #C4963A; border-bottom: 2.5px solid #C4963A;
+        position: relative; width: 100%; height: 505px; overflow: hidden;
+        border-top: 2px solid #B98A2E; border-bottom: 2px solid #B98A2E;
       }
       .photo-strip img {
-        width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
-        filter: brightness(1.04) contrast(1.06) saturate(1.15);
+        width: 100%; height: 100%; object-fit: cover; object-position: center 48%;
+        transform-origin: center 50%;
+        filter: brightness(1.03) contrast(1.05) saturate(1.12);
+      }
+      .sun-sheen {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgba(255,244,214,0.22) 50%, transparent 65%);
+        mix-blend-mode: soft-light; opacity: 0;
       }
       .menu { display: flex; flex-direction: column; }
       .row {
-        padding: 26px 0;
-        border-bottom: 1px solid rgba(26,38,23,0.18);
-        display: grid; grid-template-columns: 235px 1fr; gap: 26px; align-items: baseline;
+        padding: 24px 0;
+        border-bottom: 1px solid rgba(23,36,25,0.16);
+        display: grid; grid-template-columns: 242px 1fr; gap: 24px; align-items: baseline;
       }
       .row:first-child { padding-top: 4px; }
       .row:last-child { border-bottom: none; padding-bottom: 4px; }
+      .vol-wrap { display: flex; align-items: center; gap: 10px; }
+      .diamond { width: 8px; height: 8px; background: #9E3B26; transform: rotate(45deg); flex-shrink: 0; }
       .vol {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 40px; font-weight: 700; line-height: 1.0; color: #1A2617;
+        font-size: 38px; font-weight: 700; line-height: 1.0; color: #172419;
         direction: ltr; unicode-bidi: isolate;
       }
       .vol-sub {
-        display: block; margin-top: 6px; font-family: 'Outfit', sans-serif;
+        display: block; margin-top: 5px; margin-left: 18px;
         font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
         color: #8A6318;
       }
       .copy-top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-      .r-fr { font-size: 27px; font-weight: 700; color: #1A2617; }
-      .r-ar { font-family: 'Cairo', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 0; color: #8A6318; }
-      .r-desc { margin-top: 5px; font-size: 19px; font-weight: 500; color: #4A5745; line-height: 1.36; }
+      .r-fr { font-size: 26px; font-weight: 700; color: #172419; }
+      .r-ar { font-family: 'Cairo', sans-serif; font-size: 25px; font-weight: 700; letter-spacing: 0; color: #123828; }
+      .r-desc { margin-top: 5px; font-size: 19px; font-weight: 500; color: #495848; line-height: 1.35; }
 
-      /* Warm olive architectural CTA bar with clean FR-left / Number-center / AR-right balance */
+      /* Emerald Zellige Landline CTA Bar */
       .cta-bar {
-        background: #243620; color: #F9F5EC;
-        border-top: 2.5px solid #C89B3C;
-        padding: 28px 38px;
+        background: #123828; color: #FAF5E8;
+        border-top: 2.5px solid #E2BE6D;
+        padding: 28px 36px;
         display: flex; align-items: center; justify-content: space-between; gap: 20px;
       }
       .cta-left { display: flex; flex-direction: column; gap: 4px; }
-      .cta-k { font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #F2D07A; }
+      .cta-k { font-size: 14px; font-weight: 700; letter-spacing: 0.2em; color: #E2BE6D; }
       .cta-num {
+        display: inline-flex; align-items: center; gap: 12px;
         font-size: 40px; font-weight: 700; color: #FFFFFF; line-height: 1.05;
         direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;
       }
       .cta-ar {
         font-family: 'Cairo', sans-serif; font-size: 23px; font-weight: 700;
-        letter-spacing: 0; color: #F2D07A; text-align: right;
+        line-height: 1.3; letter-spacing: 0; color: #E2BE6D; text-align: right;
       }
       .bottom-sign {
         display: flex; align-items: center; justify-content: space-between;
-        font-size: 18px; font-weight: 600; color: #4A5745;
+        font-size: 18px; font-weight: 600; color: #495848;
       }
       .logo-dark { height: 48px; width: auto; }
       .ltr { direction: ltr; unicode-bidi: isolate; }
@@ -96,22 +112,25 @@
   </head>
   <body>
     <div class="canvas">
-      <header class="head">
+      <div class="khatam" id="el-frieze-top"></div>
+
+      <header class="head" id="el-head">
         <div>
-          <p class="kicker">HUILERIE HENNANE · SABRA</p>
-          <h1 class="title-fr">Direct du moulin.</h1>
+          <p class="kicker">HUILERIE HENNANE · SABRA, TLEMCEN</p>
+          <h1 class="title-fr">Direct <em>du moulin.</em></h1>
         </div>
         <p class="title-ar" dir="rtl" lang="ar">مباشرة من المعصرة</p>
       </header>
 
       <div class="photo-strip">
-        <img id="img-pour" alt="Huile d'olive vierge pressée à froid" />
+        <img id="img-courtyard" alt="Huile d'olive vierge Huilerie Hennane cour de Tlemcen" />
+        <div class="sun-sheen" id="el-sheen"></div>
       </div>
 
       <section class="menu">
-        <article class="row">
+        <article class="row" id="el-r1">
           <div>
-            <span class="vol">1 L · 3 L · 5 L</span>
+            <div class="vol-wrap"><span class="diamond"></span><span class="vol">1 L · 3 L · 5 L</span></div>
             <span class="vol-sub">Particuliers</span>
           </div>
           <div>
@@ -119,13 +138,13 @@
               <span class="r-fr">Huile fraîche de récolte</span>
               <span class="r-ar" dir="rtl" lang="ar">للعائلات والأفراد</span>
             </div>
-            <p class="r-desc">Retrait au moulin à Sabra ou livraison sur Tlemcen.</p>
+            <p class="r-desc">Vente directe et accueil au moulin à Sabra.</p>
           </div>
         </article>
 
-        <article class="row">
+        <article class="row" id="el-r2">
           <div>
-            <span class="vol">20–100 L+</span>
+            <div class="vol-wrap"><span class="diamond"></span><span class="vol">20–100 L+</span></div>
             <span class="vol-sub">Gros volumes</span>
           </div>
           <div>
@@ -133,13 +152,13 @@
               <span class="r-fr">Commerçants &amp; revendeurs</span>
               <span class="r-ar" dir="rtl" lang="ar">التجار والجملة</span>
             </div>
-            <p class="r-desc">Tarifs dégressifs direct moulin, approvisionnement suivi.</p>
+            <p class="r-desc">Tarifs gros direct moulin, approvisionnement suivi.</p>
           </div>
         </article>
 
-        <article class="row">
+        <article class="row" id="el-r3">
           <div>
-            <span class="vol" style="font-size:36px;">À façon</span>
+            <div class="vol-wrap"><span class="diamond"></span><span class="vol" style="font-size:34px;">À façon</span></div>
             <span class="vol-sub">Meule en pierre</span>
           </div>
           <div>
@@ -152,23 +171,69 @@
         </article>
       </section>
 
-      <div class="cta-bar">
+      <div class="cta-bar" id="el-cta">
         <div class="cta-left">
-          <span class="cta-k">COURS DU JOUR · WHATSAPP</span>
-          <span class="cta-num">043 53 17 32</span>
+          <span class="cta-k">APPEL DIRECT · SAM–JEU 08H–18H</span>
+          <span class="cta-num">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E2BE6D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>043 53 17 32</span>
+          </span>
         </div>
-        <span class="cta-ar" dir="rtl" lang="ar">اطلب أو احجز<br />عبر واتساب</span>
+        <span class="cta-ar" dir="rtl" lang="ar">اتصلوا بالمعصرة<br />أو راسلونا في الخاص</span>
       </div>
 
-      <footer class="bottom-sign">
+      <footer class="bottom-sign" id="el-foot">
         <img id="img-logo-dark" class="logo-dark" alt="Huilerie Hennane" />
-        <span>Sabra, Tlemcen · Sam–Jeu 08h–18h · <strong class="ltr" style="color:#1A2617">@huilerie_hennane</strong></span>
+        <span>Sabra, Tlemcen · Message privé <strong class="ltr" style="color:#123828">@huilerie_hennane</strong></span>
       </footer>
     </div>
     <script>
       window.setAssets = (a) => {
         document.getElementById('img-logo-dark').src = a.logoDark;
-        document.getElementById('img-pour').src = a.pour;
+        document.getElementById('img-courtyard').src = a.courtyard;
+      };
+      const easeOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
+      window.setTime = (t) => {
+        const dur = 8.0;
+        const p = Math.min(1, Math.max(0, t / dur));
+        const img = document.getElementById('img-courtyard');
+        img.style.transform = `translate3d(${(-10 * p).toFixed(2)}px, 0, 0) scale(${(1.0 + 0.06 * p).toFixed(4)}) rotate(0.001deg)`;
+
+        document.getElementById('el-frieze-top').style.transform = `scaleX(${easeOut(t / 1.0).toFixed(4)})`;
+        const hP = easeOut((t - 0.2) / 0.9);
+        const hd = document.getElementById('el-head');
+        hd.style.opacity = hP.toFixed(3);
+        hd.style.transform = `translate3d(0, ${((1 - hP) * 14).toFixed(2)}px, 0)`;
+
+        const rows = [
+          { id: 'el-r1', st: 0.95 },
+          { id: 'el-r2', st: 1.60 },
+          { id: 'el-r3', st: 2.25 },
+        ];
+        for (const r of rows) {
+          const rp = easeOut((t - r.st) / 0.85);
+          const el = document.getElementById(r.id);
+          el.style.opacity = rp.toFixed(3);
+          el.style.transform = `translate3d(0, ${((1 - rp) * 16).toFixed(2)}px, 0)`;
+        }
+
+        const cP = easeOut((t - 2.95) / 0.95);
+        const cta = document.getElementById('el-cta');
+        cta.style.opacity = cP.toFixed(3);
+        cta.style.transform = `translate3d(0, ${((1 - cP) * 16).toFixed(2)}px, 0)`;
+
+        document.getElementById('el-foot').style.opacity = easeOut((t - 3.3) / 0.8).toFixed(3);
+
+        const sheen = document.getElementById('el-sheen');
+        if (t >= 2.0 && t <= 5.6) {
+          const sp = (t - 2.0) / 3.6;
+          sheen.style.opacity = (Math.sin(sp * Math.PI) * 0.9).toFixed(3);
+          sheen.style.transform = `translate3d(${(-65 + sp * 130).toFixed(1)}%, 0, 0)`;
+        } else {
+          sheen.style.opacity = '0';
+        }
       };
     </script>
   </body>

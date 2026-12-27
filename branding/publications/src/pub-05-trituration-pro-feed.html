@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Pub 05 — Plaque d'Atelier Tlemcen (4:5 · 1080x1350)
+         Commerçants (20-100 L+) & Oléiculteurs (Pressage à façon).
+         50% moins de texte qu'avant, coins à pans coupés zellige 45°, 100% Téléphone fixe 043 53 17 32. */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1350px; overflow: hidden;
+        background: #F6EFE0; color: #172419;
+        font-family: 'Outfit', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        width: 1080px; height: 1350px; overflow: hidden;
+        padding: 44px 54px 42px;
+        background: linear-gradient(180deg, #F9F4E8 0%, #EDE1CB 100%);
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .top-meta {
+        display: flex; align-items: baseline; justify-content: space-between;
+        padding-bottom: 16px; border-bottom: 1px solid rgba(23,36,25,0.18);
+      }
+      .top-fr {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 38px; font-weight: 700; color: #172419;
+      }
+      .top-ar {
+        font-family: 'Amiri', serif; font-size: 46px; font-weight: 700;
+        letter-spacing: 0; color: #9E3B26;
+      }
+      /* Chamfered 45° zellige frame around sunlit stone mill */
+      .photo-wrap {
+        position: relative; width: 100%; height: 590px; margin-top: 24px;
+        clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% calc(100% - 26px), calc(100% - 26px) 100%, 26px 100%, 0 calc(100% - 26px), 0 26px);
+        overflow: hidden; background: #1C2618;
+      }
+      .photo-wrap img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 56%;
+        transform-origin: center 52%;
+        filter: brightness(1.05) contrast(1.05) saturate(1.12);
+      }
+      .sun-sheen {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgba(255,244,214,0.22) 50%, transparent 65%);
+        mix-blend-mode: soft-light; opacity: 0;
+      }
+      .khatam {
+        width: 100%; height: 24px; margin-top: 22px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24' fill='none'%3E%3Cline x1='0' y1='1' x2='40' y2='1' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.5'/%3E%3Cline x1='0' y1='23' x2='40' y2='23' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.5'/%3E%3Crect x='14.5' y='6.5' width='11' height='11' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.75'/%3E%3Crect x='14.5' y='6.5' width='11' height='11' transform='rotate(45 20 12)' stroke='%23B98A2E' stroke-width='0.9' stroke-opacity='0.75'/%3E%3Cline x1='0' y1='12' x2='12' y2='12' stroke='%23B98A2E' stroke-width='0.8' stroke-opacity='0.55'/%3E%3Cline x1='28' y1='12' x2='40' y2='12' stroke='%23B98A2E' stroke-width='0.8' stroke-opacity='0.55'/%3E%3Cpath d='M20 9.8 L22.2 12 L20 14.2 L17.8 12 Z' fill='%239E3B26' fill-opacity='0.85'/%3E%3C/svg%3E");
+        background-repeat: repeat-x; background-position: center;
+        transform-origin: center;
+      }
+      /* Crisp scannable 2-column atelier layout (50% less copy, zero zig-zag) */
+      .cols {
+        position: relative;
+        margin-top: 24px;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+      }
+      .center-v {
+        position: absolute; top: 8px; bottom: 8px; left: 50%; width: 1px;
+        background: rgba(185,138,46,0.45);
+      }
+      .center-diamond {
+        position: absolute; top: 50%; left: 50%; width: 10px; height: 10px;
+        background: #9E3B26; transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .col { display: flex; flex-direction: column; gap: 10px; }
+      .col-head { display: flex; align-items: baseline; justify-content: space-between; }
+      .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.2em; color: #8A6318; text-transform: uppercase; }
+      .k-ar { font-family: 'Cairo', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0; color: #123828; }
+      .metric {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 46px; font-weight: 700; line-height: 1.04; color: #172419;
+      }
+      .metric em { font-style: italic; font-weight: 600; color: #123828; }
+      .desc { font-size: 19px; font-weight: 500; line-height: 1.44; color: #495848; }
+      .desc-ar {
+        margin-top: 6px; padding-top: 10px;
+        border-top: 1px solid rgba(23,36,25,0.12);
+        font-family: 'Cairo', sans-serif; font-size: 19px; font-weight: 700;
+        line-height: 1.4; letter-spacing: 0; color: #8A6318; text-align: right;
+      }
+      .footer {
+        margin-top: 26px; padding-top: 18px;
+        border-top: 1px solid rgba(23,36,25,0.18);
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .foot-left { display: flex; align-items: center; gap: 18px; }
+      .logo-dark { height: 48px; width: auto; }
+      .loc { font-size: 16px; font-weight: 600; color: #495848; }
+      .foot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+      .tel-line {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 29px; font-weight: 700; color: #172419;
+        direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;
+      }
+      .tel-label { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8A6318; }
+      .handle { font-size: 16px; font-weight: 600; color: #495848; }
+      .ltr { direction: ltr; unicode-bidi: isolate; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <header class="top-meta" id="el-top">
+        <h1 class="top-fr">Professionnels &amp; Oléiculteurs</h1>
+        <p class="top-ar" dir="rtl" lang="ar">للتجار والفلاحين</p>
+      </header>
+
+      <div class="photo-wrap">
+        <img id="img-stone-mill" alt="Meule en pierre et scourtins traditionnels Huilerie Hennane" />
+        <div class="sun-sheen" id="el-sheen"></div>
+      </div>
+
+      <div class="khatam" id="el-frieze"></div>
+
+      <section class="cols">
+        <div class="center-v"></div>
+        <div class="center-diamond"></div>
+
+        <article class="col" id="el-c1">
+          <div class="col-head">
+            <span class="kicker">GROS VOLUMES</span>
+            <span class="k-ar" dir="rtl" lang="ar">التجار والجملة</span>
+          </div>
+          <div class="metric ltr">20 L – 100 L+</div>
+          <p class="desc">Tarifs gros directement au moulin pour épiceries, restaurants et revendeurs.</p>
+          <p class="desc-ar" dir="rtl" lang="ar">أسعار الجملة مباشرة من المعصرة مع تزويد منتظم</p>
+        </article>
+
+        <article class="col" id="el-c2">
+          <div class="col-head">
+            <span class="kicker">TRITURATION À FAÇON</span>
+            <span class="k-ar" dir="rtl" lang="ar">عصر للفلاحين</span>
+          </div>
+          <div class="metric">Pressage <em>à froid</em></div>
+          <p class="desc">Apportez votre récolte à Sabra : meule en pierre, scourtins et rendement transparent.</p>
+          <p class="desc-ar" dir="rtl" lang="ar">عصر محصولكم على البارد بالرحى الحجرية وبأمانة</p>
+        </article>
+      </section>
+
+      <footer class="footer" id="el-foot">
+        <div class="foot-left">
+          <img id="img-logo-dark" class="logo-dark" alt="Huilerie Hennane" />
+          <span class="loc">Accueil au moulin à Sabra · Sam–Jeu 08h–18h</span>
+        </div>
+        <div class="foot-right">
+          <div class="tel-line">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#123828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span class="tel-label">TÉL.</span>
+            <span>043 53 17 32</span>
+          </div>
+          <span class="handle">Message privé <span class="ltr" style="color:#8A6318">@huilerie_hennane</span></span>
+        </div>
+      </footer>
+    </div>
+    <script>
+      window.setAssets = (a) => {
+        document.getElementById('img-logo-dark').src = a.logoDark;
+        document.getElementById('img-stone-mill').src = a.stoneMill;
+      };
+      const easeOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 4);
+      window.setTime = (t) => {
+        const dur = 7.5;
+        const p = Math.min(1, Math.max(0, t / dur));
+        document.getElementById('img-stone-mill').style.transform =
+          `translate3d(${(-8 * p).toFixed(2)}px, 0, 0) scale(${(1.0 + 0.055 * p).toFixed(4)}) rotate(0.001deg)`;
+
+        document.getElementById('el-top').style.opacity = easeOut(t / 0.7).toFixed(3);
+        document.getElementById('el-frieze').style.transform = `scaleX(${easeOut((t - 0.35) / 0.95).toFixed(4)})`;
+
+        const c1p = easeOut((t - 0.85) / 0.95);
+        const c1 = document.getElementById('el-c1');
+        c1.style.opacity = c1p.toFixed(3);
+        c1.style.transform = `translate3d(0, ${((1 - c1p) * 16).toFixed(2)}px, 0)`;
+
+        const c2p = easeOut((t - 1.50) / 0.95);
+        const c2 = document.getElementById('el-c2');
+        c2.style.opacity = c2p.toFixed(3);
+        c2.style.transform = `translate3d(0, ${((1 - c2p) * 16).toFixed(2)}px, 0)`;
+
+        document.getElementById('el-foot').style.opacity = easeOut((t - 2.15) / 0.85).toFixed(3);
+
+        const sheen = document.getElementById('el-sheen');
+        if (t >= 1.9 && t <= 5.4) {
+          const sp = (t - 1.9) / 3.5;
+          sheen.style.opacity = (Math.sin(sp * Math.PI) * 0.9).toFixed(3);
+          sheen.style.transform = `translate3d(${(-65 + sp * 130).toFixed(1)}%, 0, 0)`;
+        } else {
+          sheen.style.opacity = '0';
+        }
+      };
+    </script>
+  </body>
+</html>

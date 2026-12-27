@@ -9,116 +9,169 @@
       rel="stylesheet"
     />
     <style>
-      /* Zero-Slop Editorial Harvest Feature: replaces the awkward man-walking screenshot
-         with the 9/10 validated sunlit olive grower hands & gleaming harvest photograph. */
+      /* Pub 02 — L'Arche de Sabra sur Pierre de Mansourah (4:5 · 1080x1350)
+         Arche brisée tlemcénienne + Cachet octogonal Grenat "1970 · صبرة" + Téléphone fixe. */
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
         width: 1080px; height: 1350px; overflow: hidden;
-        background: #F6F1E7; color: #1A2617;
+        background: #F6EFE0; color: #172419;
         font-family: 'Outfit', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       .canvas {
-        width: 1080px; height: 1350px; overflow: hidden;
-        display: flex; flex-direction: column;
-        background: #F6F1E7;
-      }
-      .photo-top {
-        position: relative; width: 1080px; height: 915px; overflow: hidden;
-      }
-      .photo-top img {
-        width: 100%; height: 100%; object-fit: cover; object-position: 54% 48%;
-        filter: brightness(1.03) contrast(1.05) saturate(1.1);
-      }
-      .photo-edge {
-        position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-        background: #C4963A;
-      }
-      .editorial-band {
-        flex: 1; padding: 44px 56px 42px;
-        background: linear-gradient(180deg, #F9F5EC 0%, #EFE7D7 100%);
+        position: relative; width: 1080px; height: 1350px;
+        padding: 40px 54px 40px;
+        background: linear-gradient(180deg, #F8F2E5 0%, #ECE1CB 100%);
         display: flex; flex-direction: column; justify-content: space-between;
       }
-      .headline-row {
-        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start;
+      .grain {
+        position: absolute; inset: 0; opacity: 0.03; pointer-events: none; z-index: 8;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      .kicker {
+      .top-meta {
+        display: flex; align-items: center; justify-content: space-between;
         font-size: 15px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
-        color: #8A6318; margin-bottom: 10px;
+        color: #8A6318;
+      }
+      .arch-stage {
+        position: relative; width: 100%; height: 808px; margin-top: 18px;
+      }
+      .arch-photo {
+        width: 100%; height: 100%;
+        clip-path: url(#tlemcen-arch);
+        overflow: hidden; background: #1D2B1A;
+      }
+      .arch-photo img {
+        width: 100%; height: 100%; object-fit: cover; object-position: 54% 48%;
+        filter: brightness(1.03) contrast(1.05) saturate(1.12);
+      }
+      .arch-stroke {
+        position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      }
+      /* Octagonal Mechouar Garnet Heritage Seal straddling bottom-right of arch */
+      .seal {
+        position: absolute; right: 24px; bottom: -44px; z-index: 6;
+        width: 132px; height: 132px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; color: #FAF5E8;
+      }
+      .seal-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .seal-txt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+      .s-top { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: #F5DCA0; }
+      .s-year { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 0.96; color: #FAF5E8; }
+      .s-ar { font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0; color: #F5DCA0; }
+
+      .copy-band {
+        margin-top: 30px;
+        display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 32px; align-items: end;
       }
       .fr-h {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 46px; font-weight: 700; line-height: 1.08; color: #1A2617;
+        font-size: 46px; font-weight: 700; line-height: 1.06; color: #172419;
       }
-      .fr-sub {
-        margin-top: 12px; font-size: 19px; font-weight: 500; line-height: 1.45; color: #4A5745;
-      }
-      .ar-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-      .year {
-        font-family: 'Playfair Display', Georgia, serif; font-size: 54px; font-weight: 700;
-        line-height: 0.9; color: #C4963A; margin-bottom: 10px;
-      }
+      .fr-h em { font-style: italic; font-weight: 600; color: #9E3B26; }
+      .fr-sub { margin-top: 10px; font-size: 19px; font-weight: 500; line-height: 1.44; color: #495848; }
+      .ar-col { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-right: 12px; }
       .ar-h {
-        font-family: 'Amiri', serif; font-size: 52px; font-weight: 700;
-        line-height: 1.18; letter-spacing: 0; color: #1A2617;
+        font-family: 'Amiri', serif; font-size: 58px; font-weight: 700;
+        line-height: 1.14; letter-spacing: 0; color: #172419;
       }
-      .ar-sub {
-        font-family: 'Cairo', sans-serif; font-size: 20px; font-weight: 700;
-        letter-spacing: 0; color: #566350;
-      }
+      .ar-sub { font-family: 'Cairo', sans-serif; font-size: 21px; font-weight: 700; letter-spacing: 0; color: #8A6318; }
+
       .footer {
-        padding-top: 20px; border-top: 1px solid rgba(26,38,23,0.16);
+        margin-top: 26px; padding-top: 18px;
+        border-top: 1px solid rgba(23,36,25,0.18);
         display: flex; align-items: center; justify-content: space-between;
       }
       .foot-left { display: flex; align-items: center; gap: 18px; }
       .logo-dark { height: 48px; width: auto; }
-      .loc { font-size: 17px; font-weight: 600; color: #4A5745; }
-      .foot-right { display: flex; align-items: baseline; gap: 16px; }
-      .wa {
-        font-size: 26px; font-weight: 700; color: #1A2617;
+      .loc { font-size: 16px; font-weight: 600; color: #495848; }
+      .foot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+      .tel-line {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 28px; font-weight: 700; color: #172419;
         direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;
       }
-      .handle { font-size: 17px; font-weight: 600; color: #8A6318; direction: ltr; }
+      .tel-label { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8A6318; }
+      .handle { font-size: 16px; font-weight: 600; color: #495848; }
+      .ltr { direction: ltr; unicode-bidi: isolate; }
     </style>
   </head>
   <body>
-    <div class="canvas">
-      <div class="photo-top">
-        <img id="img-harvest" alt="Récolte d'olives fraîchement cueillies pour Huilerie Hennane" />
-        <div class="photo-edge"></div>
-      </div>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <clipPath id="tlemcen-arch" clipPathUnits="objectBoundingBox">
+          <path d="M 0,1 L 0,0.34 C 0,0.13 0.20,0.04 0.5,0.008 C 0.80,0.04 1,0.13 1,0.34 L 1,1 Z" />
+        </clipPath>
+      </defs>
+    </svg>
 
-      <section class="editorial-band">
-        <div class="headline-row">
-          <div>
-            <p class="kicker">MOULIN FAMILIAL · SABRA, TLEMCEN</p>
-            <h1 class="fr-h">Trois générations<br />de presse à froid.</h1>
-            <p class="fr-sub">Meule en pierre et scourtins, sans eau chaude ni aucun intermédiaire.</p>
-          </div>
-          <div class="ar-col">
-            <span class="year">1970</span>
-            <p class="ar-h" dir="rtl" lang="ar">ثلاثة أجيال في صبرة</p>
-            <p class="ar-sub" dir="rtl" lang="ar">معصرة هنان التقليدية</p>
+    <div class="canvas">
+      <header class="top-meta">
+        <span>MAISON FAMILIALE · SABRA, TLEMCEN</span>
+        <span>DEPUIS 1970</span>
+      </header>
+
+      <div class="arch-stage">
+        <div class="arch-photo">
+          <img id="img-harvest" alt="Récolte d'olives fraîchement cueillies pour Huilerie Hennane" />
+        </div>
+        <svg class="arch-stroke" viewBox="0 0 972 808" preserveAspectRatio="none" fill="none">
+          <path d="M 1,807 L 1,275 C 1,105 194,32 486,6.5 C 778,32 971,105 971,275 L 971,807 Z" stroke="#B98A2E" stroke-width="2" />
+          <path d="M 9,799 L 9,278 C 9,113 198,41 486,16 C 774,41 963,113 963,278 L 963,799 Z" stroke="rgba(246,239,224,0.62)" stroke-width="1" />
+        </svg>
+
+        <div class="seal">
+          <svg class="seal-svg" viewBox="0 0 132 132" fill="none">
+            <rect x="20" y="20" width="92" height="92" fill="#9E3B26" />
+            <rect x="20" y="20" width="92" height="92" transform="rotate(45 66 66)" fill="#9E3B26" />
+            <rect x="26" y="26" width="80" height="80" stroke="#F6EFE0" stroke-width="1" stroke-opacity="0.72" />
+            <rect x="26" y="26" width="80" height="80" transform="rotate(45 66 66)" stroke="#F6EFE0" stroke-width="1" stroke-opacity="0.72" />
+          </svg>
+          <div class="seal-txt">
+            <span class="s-top">DEPUIS</span>
+            <span class="s-year">1970</span>
+            <span class="s-ar" dir="rtl" lang="ar">صبرة · تلمسان</span>
           </div>
         </div>
+      </div>
 
-        <footer class="footer">
-          <div class="foot-left">
-            <img id="img-logo-dark" class="logo-dark" alt="Huilerie Hennane" />
-            <span class="loc">Sabra, Wilaya de Tlemcen · Sam–Jeu 08h–18h</span>
-          </div>
-          <div class="foot-right">
-            <span class="wa">043 53 17 32</span>
-            <span class="handle">@huilerie_hennane</span>
-          </div>
-        </footer>
+      <section class="copy-band">
+        <div>
+          <h1 class="fr-h">Trois générations<br />de <em>presse à froid.</em></h1>
+          <p class="fr-sub">Meule en pierre et scourtins, sans eau chaude ni aucun intermédiaire.</p>
+        </div>
+        <div class="ar-col">
+          <p class="ar-h" dir="rtl" lang="ar">ثلاثة أجيال في صبرة</p>
+          <p class="ar-sub" dir="rtl" lang="ar">معصرة هنان التقليدية · تلمسان</p>
+        </div>
       </section>
+
+      <footer class="footer">
+        <div class="foot-left">
+          <img id="img-logo-dark" class="logo-dark" alt="Huilerie Hennane" />
+          <span class="loc">Accueil au moulin à Sabra · Sam–Jeu 08h–18h</span>
+        </div>
+        <div class="foot-right">
+          <div class="tel-line">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#123828" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span class="tel-label">TÉL.</span>
+            <span>043 53 17 32</span>
+          </div>
+          <span class="handle">Message privé <span class="ltr" style="color:#8A6318">@huilerie_hennane</span></span>
+        </div>
+      </footer>
+
+      <div class="grain"></div>
     </div>
     <script>
       window.setAssets = (a) => {
         document.getElementById('img-logo-dark').src = a.logoDark;
         document.getElementById('img-harvest').src = a.harvest;
       };
+      window.setTime = () => {};
     </script>
   </body>
 </html>

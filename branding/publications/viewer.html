@@ -3,100 +3,241 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Huilerie Hennane · Revue Campagne Branding</title>
+  <title>Huilerie Hennane · Campagne Officielle (Statique &amp; Animé)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #2b2c2a; color: #f2f2ef;
+      background: #232623; color: #f4f1ea;
       font-family: system-ui, -apple-system, sans-serif;
-      padding: 36px 24px 64px;
+      padding: 36px 24px 72px;
     }
-    .wrap { max-width: 1320px; margin: 0 auto; }
+    .wrap { max-width: 1340px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.14);
-      margin-bottom: 36px;
+      gap: 14px; padding-bottom: 22px; border-bottom: 1px solid rgba(226,190,109,0.28);
+      margin-bottom: 32px;
     }
-    h1 { font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
-    p.sub { font-size: 14px; color: #b5b7b0; }
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.01em; color: #faf5e8; }
+    p.sub { font-size: 14px; color: #c7c3b8; }
     h2 {
-      font-size: 13px; text-transform: uppercase; letter-spacing: 0.16em;
-      color: #c8c9c2; margin: 36px 0 18px;
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: #e2be6d; margin: 38px 0 18px;
     }
     .video-box {
       display: flex; flex-wrap: wrap; gap: 28px; align-items: center;
-      background: #232422; padding: 24px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.1);
+      background: #1a1d1a; padding: 24px; border-radius: 10px;
+      border: 1px solid rgba(226,190,109,0.22);
     }
-    video {
+    .hero-vid {
       width: 300px; max-width: 100%; aspect-ratio: 9/16;
-      background: #000; border-radius: 8px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      background: #000; border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,0.5);
     }
-    .v-meta { max-width: 520px; line-height: 1.65; font-size: 14px; color: #d5d6d0; }
-    .v-meta strong { color: #fff; }
+    .v-meta { max-width: 580px; line-height: 1.65; font-size: 14px; color: #d8d4ca; display: flex; flex-direction: column; gap: 10px; }
+    .v-meta strong { color: #faf5e8; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: #1a1d1a; color: #e5e1d6; border: 1px solid rgba(226,190,109,0.32);
+      padding: 8px 15px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #293229; }
+    .btn.active { background: #123828; color: #faf5e8; border-color: #e2be6d; }
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 28px; align-items: start;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 26px; align-items: start;
     }
-    figure {
-      background: #232422; padding: 16px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.1);
+    .card {
+      background: #1a1d1a; padding: 16px; border-radius: 10px;
+      border: 1px solid rgba(226,190,109,0.2);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    figure img {
-      display: block; width: 100%; height: auto;
-      border: 1px solid rgba(255,255,255,0.12);
+    .card.hidden { display: none; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 14px; font-weight: 700; color: #faf5e8; }
+    .card-fmt { font-size: 12px; color: #b9b5aa; }
+    .seg {
+      display: inline-flex; background: #121412; border-radius: 6px; padding: 2px;
+      border: 1px solid rgba(226,190,109,0.24);
     }
-    figcaption {
-      margin-top: 12px; font-size: 13px; color: #c5c7c0;
-      display: flex; justify-content: space-between; gap: 8px;
+    .seg button {
+      border: none; background: transparent; color: #b9b5aa;
+      padding: 5px 10px; font-size: 12px; font-weight: 600; border-radius: 4px; cursor: pointer;
     }
-    figcaption strong { color: #fff; font-weight: 600; }
+    .seg button.on { background: #123828; color: #e2be6d; }
+    .media-box { position: relative; width: 100%; background: #121412; border: 1px solid rgba(255,255,255,0.08); }
+    .media-box img, .media-box video { display: block; width: 100%; height: auto; }
+    .media-box video { display: none; }
+    .card.is-motion .media-box img { display: none; }
+    .card.is-motion .media-box video { display: block; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dl-row { display: flex; gap: 8px; }
+    .dl {
+      font-size: 12px; font-weight: 600; color: #e2be6d; text-decoration: none;
+      padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(226,190,109,0.28);
+    }
+    .dl:hover { background: rgba(226,190,109,0.12); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Huilerie Hennane · Revue Campagne Branding</h1>
-      <p class="sub">1 vidéo officielle 10 s (9:16) + 6 publications éditoriales sans slop</p>
+      <h1>Huilerie Hennane · Campagne Officielle « Maison de Tlemcen »</h1>
+      <p class="sub">1 vidéo 10 s · 6 publications statiques PNG · 4 formats animés MP4 · Téléphone fixe 043 53 17 32</p>
     </header>
 
-    <h2>1. Vidéo Publicitaire Officielle (10,0 s · 1080×1920)</h2>
+    <h2>1. Vidéo Publicitaire Officielle (10,0 s · 1080×1920 · Oud acoustique réel)</h2>
     <div class="video-box">
-      <video controls playsinline src="../videos/huilerie-hennane-pub-officielle.mp4"></video>
+      <video class="hero-vid" controls playsinline src="../videos/huilerie-hennane-pub-officielle.mp4"></video>
       <div class="v-meta">
-        <p><strong>Format :</strong> 1080 × 1920 (9:16 Reels / TikTok / WhatsApp Status), 30 fps, 10,0 s exactes.</p>
-        <p><strong>Montage :</strong> 00.0 s → 08.0 s images réelles du moulin à Sabra à vitesse 100 % naturelle (1.0×), fondu lumineux à 08.0 s → 10.0 s vers le carton final clair pierre/lin avec le logo officiel <em>Huilerie Hennane</em>.</p>
-        <p><strong>Audio :</strong> Vrai oud acoustique enregistré en studio (CC BY-SA 3.0, Houssem Bettaibi) + léger souffle d'ambiance naturelle du moulin, normalisé −14 LUFS. Zéro musique synthétique.</p>
+        <p><strong>Format :</strong> 1080 × 1920 (9:16 Reels, TikTok, Stories Facebook &amp; Instagram), 30 fps, 10,0 s exactes.</p>
+        <p><strong>Montage :</strong> 8,0 s réelles du moulin à Sabra à vitesse 100 % naturelle (1.0×) suivies d'un fondu vers le carton final animé classique algérien (Pierre de Mansourah, frise <em>Khatam</em>, monogramme officiel <em>H</em>).</p>
+        <p><strong>Contact &amp; Audio :</strong> Téléphone fixe <strong>043 53 17 32</strong> (Sam–Jeu 08h–18h) + message privé <strong>@huilerie_hennane</strong>. Vrai oud acoustique enregistré (CC BY-SA 3.0) + souffle d'air naturel du moulin, normalisé −14 LUFS.</p>
+        <div><a class="btn active" href="../videos/huilerie-hennane-pub-officielle.mp4" download>Télécharger la vidéo 10 s (MP4)</a></div>
       </div>
     </div>
 
-    <h2>2. Publications Publicitaires (6 formats variés)</h2>
-    <div class="grid">
-      <figure>
-        <img src="pub-01-recolte-feed.png" alt="Publication 1 — Vente directe bouteilles 1L et 5L" />
-        <figcaption><strong>01 · Bouteilles Réelles</strong><span>Feed 4:5 (1080×1350)</span></figcaption>
-      </figure>
-      <figure>
-        <img src="pub-02-editorial-cream-feed.png" alt="Publication 2 — Trois générations récolte" />
-        <figcaption><strong>02 · Récolte &amp; Savoir-faire</strong><span>Feed 4:5 (1080×1350)</span></figcaption>
-      </figure>
-      <figure>
-        <img src="pub-03-offres-story.png" alt="Publication 3 — Story Formats Direct du moulin" />
-        <figcaption><strong>03 · Offres &amp; Formats</strong><span>Story 9:16 (1080×1920)</span></figcaption>
-      </figure>
-      <figure>
-        <img src="pub-04-savoir-faire-square.png" alt="Publication 4 — Extraction à froid" />
-        <figcaption><strong>04 · Extraction à froid</strong><span>Carré 1:1 (1080×1080)</span></figcaption>
-      </figure>
-      <figure>
-        <img src="pub-05-trituration-pro-square.png" alt="Publication 5 — Commerçants &amp; Oléiculteurs" />
-        <figcaption><strong>05 · Pro &amp; Oléiculteurs</strong><span>Carré 1:1 (1080×1080)</span></figcaption>
-      </figure>
-      <figure>
-        <img src="pub-06-table-terroir-feed.png" alt="Publication 6 — Table matinale algérienne" />
-        <figcaption><strong>06 · Table du Terroir</strong><span>Feed 4:5 (1080×1350)</span></figcaption>
-      </figure>
+    <h2>2. Publications Publicitaires (Statique PNG &amp; Animé MP4 en 1 clic)</h2>
+    <div class="toolbar">
+      <div class="filters">
+        <button class="btn active" data-filter="all">Toutes (6)</button>
+        <button class="btn" data-filter="animated">Avec version animée MP4 (4)</button>
+        <button class="btn" data-filter="static">Statiques PNG (6)</button>
+      </div>
+      <button class="btn" id="btn-play-all">▶ Lancer tous les aperçus animés</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-has-motion="1">
+        <div class="card-top">
+          <div><div class="card-title">01 · Vente directe (Émeraude Zellige)</div><div class="card-fmt">Feed 4:5 (1080×1350) · 7,0 s</div></div>
+          <div class="seg"><button class="on" data-mode="static">PNG</button><button data-mode="motion">Animé ▶</button></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-01-recolte-feed.png" alt="01 Vente directe bouteilles Huilerie Hennane" />
+          <video playsinline loop controls poster="pub-01-recolte-feed.png" src="animated/pub-01-recolte-feed.mp4"></video>
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Vraies bouteilles · Tél. 043 53 17 32</span>
+          <div class="dl-row"><a class="dl" href="pub-01-recolte-feed.png" download>PNG</a><a class="dl" href="animated/pub-01-recolte-feed.mp4" download>MP4</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-has-motion="0">
+        <div class="card-top">
+          <div><div class="card-title">02 · L'Arche de Sabra (Depuis 1970)</div><div class="card-fmt">Feed 4:5 (1080×1350) · Statique</div></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-02-editorial-cream-feed.png" alt="02 Trois générations récolte olives" />
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Arche tlemcénienne &amp; cachet 1970</span>
+          <div class="dl-row"><a class="dl" href="pub-02-editorial-cream-feed.png" download>PNG</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-has-motion="1">
+        <div class="card-top">
+          <div><div class="card-title">03 · Feuillet Direct du Moulin</div><div class="card-fmt">Story / Reel 9:16 (1080×1920) · 8,0 s</div></div>
+          <div class="seg"><button class="on" data-mode="static">PNG</button><button data-mode="motion">Animé ▶</button></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-03-offres-story.png" alt="03 Story Direct du moulin offres" />
+          <video playsinline loop controls poster="pub-03-offres-story.png" src="animated/pub-03-offres-story.mp4"></video>
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Cour Tlemcen &amp; zellige · 043 53 17 32</span>
+          <div class="dl-row"><a class="dl" href="pub-03-offres-story.png" download>PNG</a><a class="dl" href="animated/pub-03-offres-story.mp4" download>MP4</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-has-motion="0">
+        <div class="card-top">
+          <div><div class="card-title">04 · Extraction à froid (Split Émeraude)</div><div class="card-fmt">Feed 4:5 (1080×1350) · Statique</div></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-04-savoir-faire-feed.png" alt="04 Extraction à froid coulée d'or" />
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Composition asymétrique verticale</span>
+          <div class="dl-row"><a class="dl" href="pub-04-savoir-faire-feed.png" download>PNG</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-has-motion="1">
+        <div class="card-top">
+          <div><div class="card-title">05 · Professionnels &amp; Oléiculteurs</div><div class="card-fmt">Feed 4:5 (1080×1350) · 7,5 s</div></div>
+          <div class="seg"><button class="on" data-mode="static">PNG</button><button data-mode="motion">Animé ▶</button></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-05-trituration-pro-feed.png" alt="05 Professionnels gros volumes et pressage à façon" />
+          <video playsinline loop controls poster="pub-05-trituration-pro-feed.png" src="animated/pub-05-trituration-pro-feed.mp4"></video>
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Meule en pierre &amp; scourtins</span>
+          <div class="dl-row"><a class="dl" href="pub-05-trituration-pro-feed.png" download>PNG</a><a class="dl" href="animated/pub-05-trituration-pro-feed.mp4" download>MP4</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-has-motion="1">
+        <div class="card-top">
+          <div><div class="card-title">06 · Table du Terroir (Matlouh &amp; Huile)</div><div class="card-fmt">Feed 4:5 (1080×1350) · 7,0 s</div></div>
+          <div class="seg"><button class="on" data-mode="static">PNG</button><button data-mode="motion">Animé ▶</button></div>
+        </div>
+        <div class="media-box">
+          <img src="pub-06-table-terroir-feed.png" alt="06 Table matinale algérienne matlouh et huile fraîche" />
+          <video playsinline loop controls poster="pub-06-table-terroir-feed.png" src="animated/pub-06-table-terroir-feed.mp4"></video>
+        </div>
+        <div class="card-foot">
+          <span class="card-fmt">Affiche solaire &amp; accent Grenat</span>
+          <div class="dl-row"><a class="dl" href="pub-06-table-terroir-feed.png" download>PNG</a><a class="dl" href="animated/pub-06-table-terroir-feed.mp4" download>MP4</a></div>
+        </div>
+      </article>
     </div>
   </div>
+  <script>
+    const cards = Array.from(document.querySelectorAll('.card'));
+    for (const card of cards) {
+      const btns = card.querySelectorAll('.seg button');
+      const vid = card.querySelector('video');
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          btns.forEach((x) => x.classList.remove('on'));
+          b.classList.add('on');
+          if (b.dataset.mode === 'motion') {
+            card.classList.add('is-motion');
+            if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+          } else {
+            card.classList.remove('is-motion');
+            if (vid) vid.pause();
+          }
+        });
+      });
+    }
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          c.classList.toggle('hidden', f === 'animated' && c.dataset.hasMotion !== '1');
+        });
+      });
+    });
+    document.getElementById('btn-play-all').addEventListener('click', () => {
+      cards.forEach((c) => {
+        if (c.dataset.hasMotion !== '1') return;
+        c.classList.add('is-motion');
+        const btns = c.querySelectorAll('.seg button');
+        if (btns[0]) btns[0].classList.remove('on');
+        if (btns[1]) btns[1].classList.add('on');
+        const v = c.querySelector('video');
+        if (v) { v.muted = true; v.currentTime = 0; v.play().catch(() => {}); }
+      });
+    });
+  </script>
 </body>
 </html>
