@@ -5,144 +5,114 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
     <style>
+      /* Unified Limestone-Cream Editorial Square (1:1):
+         ZERO text over leaves or bright bokeh, ZERO black bottom gradient.
+         Pure luminous sunlit pouring oil photo above a crisp cream editorial band. */
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
         width: 1080px; height: 1080px; overflow: hidden;
-        background: #141E12; color: #FFFFFF;
+        background: #F6F1E7; color: #1A2617;
         font-family: 'Outfit', system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      .canvas { position: relative; width: 1080px; height: 1080px; overflow: hidden; }
-      .macro {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: center 50%;
-        filter: brightness(1.04) contrast(1.08) saturate(1.18);
+      .canvas {
+        width: 1080px; height: 1080px; overflow: hidden;
+        display: flex; flex-direction: column;
+        background: #F6F1E7;
       }
-      .scrim-top {
-        position: absolute; top: 0; left: 0; right: 0; height: 240px;
-        background: linear-gradient(180deg, rgba(16,25,14,0.82) 0%, rgba(16,25,14,0.34) 62%, transparent 100%);
+      .photo-top {
+        position: relative; width: 1080px; height: 730px; overflow: hidden;
       }
-      .scrim-bot {
-        position: absolute; left: 0; right: 0; bottom: 0; height: 440px;
-        background: linear-gradient(0deg, rgba(15,23,13,0.96) 0%, rgba(15,23,13,0.84) 66%, transparent 100%);
+      .photo-top img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 46%;
+        filter: brightness(1.04) contrast(1.06) saturate(1.16);
       }
-      .content {
-        position: relative; z-index: 4; width: 100%; height: 100%;
-        padding: 50px 56px 52px;
+      .gold-line {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+        background: #C4963A;
+      }
+      .editorial-bot {
+        flex: 1; padding: 34px 52px 32px;
+        background: linear-gradient(180deg, #F9F5EC 0%, #EFE7D7 100%);
         display: flex; flex-direction: column; justify-content: space-between;
       }
-      .top-bar { display: flex; align-items: center; justify-content: space-between; }
-      .brand-left { display: flex; align-items: center; gap: 16px; }
-      .logo { height: 64px; width: auto; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
-      .b-text { display: flex; flex-direction: column; gap: 2px; }
-      .b-name { font-size: 19px; font-weight: 800; letter-spacing: 0.2em; color: #E8C067; }
-      .b-sub { font-size: 16px; font-weight: 600; color: #ECE8DF; }
-      .cream-pill {
-        background: #F7F4EE; color: #1A2617;
-        border: 1.5px solid #D8AC52; border-radius: 999px;
-        padding: 12px 24px;
-        display: inline-flex; align-items: center; gap: 10px;
-        box-shadow: 0 10px 26px rgba(0,0,0,0.3);
-      }
-      .cp-fr { font-size: 16px; font-weight: 800; letter-spacing: 0.08em; }
-      .cp-ar { font-family: 'Cairo', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0; color: #8A6318; }
-      .bot-stage { display: flex; flex-direction: column; gap: 22px; }
       .headline-row {
-        display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      }
+      .hl-left { display: flex; flex-direction: column; gap: 6px; }
+      .kicker {
+        font-size: 14px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+        color: #8A6318;
       }
       .hl-fr {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 56px; font-weight: 800; line-height: 1.04; color: #FFFFFF;
+        font-size: 50px; font-weight: 700; line-height: 1.02; color: #1A2617;
       }
-      .hl-div { width: 2px; height: 58px; background: #E8C067; flex-shrink: 0; }
+      .hl-sub { font-size: 18px; font-weight: 500; color: #4A5745; }
+      .hl-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
       .hl-ar {
-        font-family: 'Amiri', serif; font-size: 62px; font-weight: 700;
-        line-height: 1.15; letter-spacing: 0; color: #F0C764;
+        font-family: 'Amiri', serif; font-size: 58px; font-weight: 700;
+        line-height: 1.08; letter-spacing: 0; color: #1A2617;
       }
-      .chips { display: flex; align-items: center; gap: 12px; }
-      .chip {
-        flex: 1;
-        background: rgba(247,244,238,0.14);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(232,192,103,0.58);
-        border-radius: 10px; padding: 12px 14px;
-        display: flex; align-items: center; justify-content: center; gap: 10px;
-        font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #FBF7EE;
+      .hl-ar-sub {
+        font-family: 'Cairo', sans-serif; font-size: 20px; font-weight: 700;
+        letter-spacing: 0; color: #8A6318;
       }
-      .chip-ar { font-family: 'Cairo', sans-serif; font-size: 16px; letter-spacing: 0; color: #E8C067; }
-      .diamond { width: 6px; height: 6px; background: #E8C067; transform: rotate(45deg); flex-shrink: 0; }
-      .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-      .wa-pill {
-        height: 86px; padding: 0 36px; border-radius: 999px;
-        background: linear-gradient(135deg, #F0C96A 0%, #C89430 100%);
-        color: #121810;
-        display: inline-flex; align-items: center; gap: 16px;
-        box-shadow: 0 12px 30px rgba(216,172,82,0.34);
+      .footer {
+        padding-top: 18px; border-top: 1px solid rgba(26,38,23,0.16);
+        display: flex; align-items: center; justify-content: space-between;
       }
-      .wa-num { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .meta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-      .m1 { font-size: 24px; font-weight: 700; color: #FBF7EE; }
-      .m2 { font-size: 18px; font-weight: 500; color: #D2DACB; }
-      .ltr { direction: ltr; unicode-bidi: isolate; }
+      .foot-left { display: flex; align-items: center; gap: 18px; }
+      .logo-dark { height: 46px; width: auto; }
+      .loc { font-size: 16px; font-weight: 600; color: #4A5745; }
+      .foot-right { display: flex; align-items: baseline; gap: 16px; }
+      .wa {
+        font-size: 26px; font-weight: 700; color: #1A2617;
+        direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;
+      }
+      .wa span { font-size: 14px; font-weight: 700; letter-spacing: 0.16em; color: #8A6318; margin-right: 8px; }
+      .handle { font-size: 16px; font-weight: 600; color: #4A5745; direction: ltr; }
     </style>
   </head>
   <body>
     <div class="canvas">
-      <img id="img-pour" class="macro" alt="Huile d'olive vierge pressée à froid" />
-      <div class="scrim-top"></div>
-      <div class="scrim-bot"></div>
-
-      <div class="content">
-        <header class="top-bar">
-          <div class="brand-left">
-            <img id="img-logo" class="logo" alt="Huilerie Hennane" />
-            <div class="b-text">
-              <span class="b-name">HUILERIE HENNANE</span>
-              <span class="b-sub">DEPUIS 1970 · SABRA, TLEMCEN</span>
-            </div>
-          </div>
-          <div class="cream-pill">
-            <span class="cp-fr">100 % NATURELLE</span>
-            <span>·</span>
-            <span class="cp-ar" dir="rtl" lang="ar">زيت حُرّ 100%</span>
-          </div>
-        </header>
-
-        <section class="bot-stage">
-          <div class="headline-row">
-            <h1 class="hl-fr" dir="ltr" lang="fr">Extraction à froid.</h1>
-            <div class="hl-div"></div>
-            <p class="hl-ar" dir="rtl" lang="ar">عصر على البارد</p>
-          </div>
-
-          <div class="chips">
-            <div class="chip"><span class="diamond"></span><span>MEULE PIERRE</span><span class="chip-ar" dir="rtl" lang="ar">رحى حجرية</span></div>
-            <div class="chip"><span class="diamond"></span><span>SCOURTINS</span><span class="chip-ar" dir="rtl" lang="ar">الشوامي</span></div>
-            <div class="chip"><span class="diamond"></span><span>0 ADDITIF</span><span class="chip-ar" dir="rtl" lang="ar">بلا إضافات</span></div>
-          </div>
-
-          <footer class="cta-row">
-            <div class="wa-pill">
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
-              </svg>
-              <span class="wa-num ltr">043 53 17 32</span>
-            </div>
-            <div class="meta-right">
-              <span class="m1 ltr">1 L · 5 L · Gros Volumes</span>
-              <span class="m2"><span class="ltr">@huilerie_hennane</span> · Sabra, Tlemcen</span>
-            </div>
-          </footer>
-        </section>
+      <div class="photo-top">
+        <img id="img-pour" alt="Huile d'olive vierge pressée à froid" />
+        <div class="gold-line"></div>
       </div>
+
+      <section class="editorial-bot">
+        <div class="headline-row">
+          <div class="hl-left">
+            <span class="kicker">HUILERIE HENNANE · DEPUIS 1970</span>
+            <h1 class="hl-fr" dir="ltr" lang="fr">Extraction à froid.</h1>
+            <p class="hl-sub">Meule en pierre · Scourtins · Sans aucun additif</p>
+          </div>
+          <div class="hl-right">
+            <p class="hl-ar" dir="rtl" lang="ar">عصر على البارد</p>
+            <p class="hl-ar-sub" dir="rtl" lang="ar">زيت زيتون حُرّ 100%</p>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="foot-left">
+            <img id="img-logo-dark" class="logo-dark" alt="Huilerie Hennane" />
+            <span class="loc">Sabra, Wilaya de Tlemcen</span>
+          </div>
+          <div class="foot-right">
+            <div class="wa"><span>WHATSAPP</span>043 53 17 32</div>
+            <span class="handle">@huilerie_hennane</span>
+          </div>
+        </footer>
+      </section>
     </div>
     <script>
       window.setAssets = (a) => {
-        document.getElementById('img-logo').src = a.logoWhite;
+        document.getElementById('img-logo-dark').src = a.logoDark;
         document.getElementById('img-pour').src = a.pour;
       };
     </script>

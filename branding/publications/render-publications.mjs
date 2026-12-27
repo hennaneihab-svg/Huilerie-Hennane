@@ -21,6 +21,7 @@ const assets = {
   pour: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-oil-pour-sunlit.jpg')),
   harvest: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-harvest-sunlit.jpg')),
   table: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-table-terroir-sunlit.jpg')),
+  stoneMill: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-stone-mill-sunlit.jpg')),
   oil: toDataUri(path.join(REPO_ROOT, 'public', 'images', 'offers-oil-bg.webp')),
   mill: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'mill-patriarch-04s.jpg')),
 };
