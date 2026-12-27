@@ -1,7 +1,7 @@
 import { lazy, useEffect, useRef } from 'react';
+import { Phone } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
-import { buildWhatsAppUrl, type Lang, type SiteCopy } from '@/data/content';
-import { WhatsAppIcon } from '@/components/Icons';
+import { BUSINESS, type Lang, type SiteCopy } from '@/data/content';
 
 const GlassTabs = lazy(() =>
   import('@/components/liquid-glass/glass-tabs').then((m) => ({
@@ -96,8 +96,6 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
     { href: '#contact', label: copy.nav.contact },
   ];
 
-  const whatsappUrl = buildWhatsAppUrl(copy.hero.primaryWhatsappMsg);
-
   return (
     <header
       ref={headerRef}
@@ -152,7 +150,7 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
           ))}
         </nav>
 
-        {/* Actions: Always-mounted liquid-glass FR | عربي selector (crisp contrast on both dark & light header) + WhatsApp */}
+        {/* Actions: Always-mounted liquid-glass FR | عربي selector (crisp contrast on both dark & light header) + Direct Landline */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div dir="ltr" className="dark shrink-0">
             <GlassSafe
@@ -200,14 +198,13 @@ export function Header({ lang, copy, onChangeLang, canUseWebGLGlass }: HeaderPro
           </div>
 
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={copy.nav.whatsappCta}
+            href={BUSINESS.phoneHref}
+            aria-label={copy.nav.callCta}
+            dir="ltr"
             className="inline-flex h-10 min-w-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold px-3 text-xs font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4"
           >
-            <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span className="hidden sm:inline">{copy.nav.whatsappCta}</span>
+            <Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            <span className="hidden sm:inline">{copy.nav.callCta}</span>
           </a>
         </div>
       </div>

@@ -2,9 +2,7 @@ export type Lang = 'fr' | 'ar';
 
 export const BUSINESS = {
   phoneDisplay: '043 53 17 32',
-  phoneHref: 'tel:043531732',
-  // Remplacez par le numéro mobile WhatsApp Business si différent du fixe (format international sans +)
-  whatsappNumber: '21343531732',
+  phoneHref: 'tel:+21343531732',
   email: 'huileriehennane@gmail.com',
   mapsUrl: 'https://share.google/ucyyOxlDXy1H7NOei',
   // Exact official Google Maps pin coordinates (Huilerie Hennane, Sabra, Tlemcen)
@@ -17,8 +15,8 @@ export const BUSINESS = {
   socialHandle: '@huilerie_hennane',
 } as const;
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function buildMailtoUrl(subject: string, body: string): string {
+  return `mailto:${BUSINESS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export interface ProcessStep {
@@ -35,7 +33,6 @@ export interface OfferItem {
   description: string;
   highlights: string[];
   ctaLabel: string;
-  whatsappMessage: string;
   featured?: boolean;
 }
 
@@ -63,7 +60,7 @@ export interface SiteCopy {
     contact: string;
     floatingLabel: string;
     langGroupLabel: string;
-    whatsappCta: string;
+    callCta: string;
     langSwitchLabel: string;
     openMenuLabel: string;
     closeMenuLabel: string;
@@ -75,7 +72,6 @@ export interface SiteCopy {
     subtitle: string;
     primaryCta: string;
     primaryCtaShort: string;
-    primaryWhatsappMsg: string;
     secondaryCta: string;
     proofs: [string, string, string];
     photoCaption: string;
@@ -117,8 +113,7 @@ export interface SiteCopy {
     eyebrow: string;
     title: string;
     subtitle: string;
-    whatsappDirectCta: string;
-    whatsappDirectMsg: string;
+    callDirectCta: string;
     mapsDirectCta: string;
     hoursLabel: string;
     hoursValue: string;
@@ -141,7 +136,8 @@ export interface SiteCopy {
     submitLabel: string;
     successTitle: string;
     successBody: string;
-    successWhatsappCta: string;
+    successCallCta: string;
+    successSocialCta: string;
   };
   footer: {
     slogan: string;
@@ -162,7 +158,7 @@ export const CONTENT_FR: SiteCopy = {
       contact: 'Contact',
       floatingLabel: 'Navigation des sections',
       langGroupLabel: 'Choix de la langue',
-      whatsappCta: 'WhatsApp',
+      callCta: '043 53 17 32',
       langSwitchLabel: 'العربية',
       openMenuLabel: 'Ouvrir le menu',
       closeMenuLabel: 'Fermer le menu',
@@ -173,18 +169,16 @@ export const CONTENT_FR: SiteCopy = {
       titleDeck: 'Moulin traditionnel à Sabra, Tlemcen depuis 1970.',
       subtitle:
         'Extraction à froid sur meule en pierre et presse hydraulique à scourtins. Huile de la récolte en cours, directement du moulin.',
-      primaryCta: 'Commander / Demander un tarif sur WhatsApp',
-      primaryCtaShort: 'Commander sur WhatsApp',
-      primaryWhatsappMsg:
-        "Bonjour Huilerie Hennane, je souhaite connaître le tarif du jour et vos disponibilités pour l'huile d'olive de la récolte en cours.",
+      primaryCta: 'Appeler le moulin · 043 53 17 32',
+      primaryCtaShort: 'Appeler · 043 53 17 32',
       secondaryCta: 'Itinéraire vers le moulin',
       proofs: [
         'Meule en pierre & scourtins',
         'Décantation naturelle sans filtration chimique',
         'Vente directe au moulin à Sabra',
       ],
-      photoCaption: 'Bouteilles 1 L et bidons 5 L conditionnés au moulin à Sabra',
-      photoBadge: 'Récolte en cours · 1L & 5L',
+      photoCaption: 'Bouteilles 1 L, 3 L et bidons 5 L conditionnés au moulin à Sabra',
+      photoBadge: 'Récolte en cours · 1L · 3L · 5L',
     },
     process: {
       eyebrow: 'Savoir-faire mécanique',
@@ -225,24 +219,22 @@ export const CONTENT_FR: SiteCopy = {
       eyebrow: 'Vente directe & service moulin',
       title: 'Nos offres et formats disponibles.',
       subtitle:
-        'Pour refléter fidèlement le cours de la récolte en cours, nos tarifs sont communiqués à jour sur WhatsApp ou directement au moulin.',
+        'Pour refléter fidèlement le cours de la récolte en cours, nos tarifs sont communiqués à jour par téléphone au 043 53 17 32 ou directement au moulin.',
       pricingNote: 'Tarif actualisé selon la campagne en cours · Sans intermédiaire',
       items: [
         {
           id: 'familles',
           badge: 'Le plus demandé',
           title: 'Familles & Particuliers',
-          volumeTag: '1 L · 5 L',
+          volumeTag: '1 L · 3 L · 5 L',
           description:
-            'Bidons de 5 L et bouteilles de 1 L remplis avec notre huile fraîche de la campagne en cours. Retrait direct au moulin à Sabra ou livraison possible sur la wilaya de Tlemcen.',
+            'Bouteilles de 1 L, 3 L et bidons de 5 L remplis avec notre huile fraîche de la campagne en cours. Accueil, dégustation et retrait direct au moulin à Sabra.',
           highlights: [
-            'Bidons alimentaires 5 L et bouteilles 1 L',
+            'Bouteilles 1 L, 3 L et bidons alimentaires 5 L',
             'Huile fraîche de la récolte en cours',
-            'Retrait au moulin à Sabra ou livraison sur Tlemcen',
+            'Vente directe et accueil au moulin à Sabra',
           ],
-          ctaLabel: 'Commander sur WhatsApp',
-          whatsappMessage:
-            "Bonjour Huilerie Hennane, je souhaite connaître le tarif du jour pour une commande particulière (bidon 5 L ou bouteille 1 L).",
+          ctaLabel: 'Appeler · 043 53 17 32',
           featured: true,
         },
         {
@@ -257,9 +249,7 @@ export const CONTENT_FR: SiteCopy = {
             'Paiement comptant au moulin',
             'Approvisionnement régulier selon vos volumes',
           ],
-          ctaLabel: 'Tarif gros sur WhatsApp',
-          whatsappMessage:
-            'Bonjour Huilerie Hennane, je suis commerçant / professionnel et je souhaite connaître vos tarifs dégressifs pour un gros volume (20 L, 50 L ou 100 L+).',
+          ctaLabel: 'Tarif gros · 043 53 17 32',
         },
         {
           id: 'trituration',
@@ -273,9 +263,7 @@ export const CONTENT_FR: SiteCopy = {
             'Meule en pierre et presse hydraulique à scourtins',
             'Transparence totale sur le rendement obtenu',
           ],
-          ctaLabel: 'Réserver un pressage',
-          whatsappMessage:
-            'Bonjour Huilerie Hennane, je suis oléiculteur et je souhaite réserver un passage pour faire presser mes olives au moulin à Sabra.',
+          ctaLabel: 'Réserver · 043 53 17 32',
         },
       ],
     },
@@ -335,44 +323,43 @@ export const CONTENT_FR: SiteCopy = {
         },
         {
           id: 'retrait',
-          question: 'Comment se passe le retrait au moulin à Sabra ou la livraison ?',
+          question: 'Comment se passe le retrait au moulin à Sabra ?',
           answer:
-            "Vous pouvez venir directement au moulin (Huilerie Hennane — Sabra, Wilaya de Tlemcen) du samedi au jeudi de 08h00 à 18h00 pour retirer vos bouteilles ou bidons et goûter l'huile sur place. Pour une livraison sur la wilaya de Tlemcen ou un gros volume, écrivez-nous sur WhatsApp pour fixer le créneau et le tarif du jour.",
+            "Vous pouvez venir directement au moulin (Huilerie Hennane — Sabra, Wilaya de Tlemcen) du samedi au jeudi de 08h00 à 18h00 pour retirer vos bouteilles ou bidons et goûter l'huile sur place. Pour un gros volume ou connaître le tarif du jour, appelez le moulin au 043 53 17 32 ou écrivez-nous en message privé sur @huilerie_hennane.",
         },
       ],
     },
     contact: {
       eyebrow: 'Accès direct au moulin',
-      title: 'Venez au moulin à Sabra ou écrivez-nous directement.',
+      title: 'Venez au moulin à Sabra ou appelez-nous directement.',
       subtitle:
-        "Pour une commande rapide, un tarif gros volume ou un rendez-vous de trituration, WhatsApp et l'appel téléphonique restent les moyens les plus directs.",
-      whatsappDirectCta: 'Discuter sur WhatsApp',
-      whatsappDirectMsg:
-        "Bonjour Huilerie Hennane, j'aimerais avoir des renseignements sur votre huile d'olive ou vos horaires au moulin à Sabra.",
+        "Pour connaître le tarif du jour, un devis gros volume ou réserver un tour de pressage, l'appel direct au fixe du moulin (043 53 17 32) et les messages privés @huilerie_hennane restent les moyens les plus rapides.",
+      callDirectCta: 'Appeler le 043 53 17 32',
       mapsDirectCta: "Ouvrir l'itinéraire GPS",
       hoursLabel: 'Horaires du moulin',
       hoursValue: 'Samedi au Jeudi · 08h00 à 18h00',
       hoursSubtext: 'Fermé le vendredi',
-      phoneLabel: 'Téléphone direct',
+      phoneLabel: 'Téléphone fixe du moulin',
       phoneSubtext: 'Réponse directe au moulin durant les horaires d’ouverture',
       addressLabel: 'Adresse du moulin',
       addressValue: 'Huilerie Hennane — Sabra, Wilaya de Tlemcen, Algérie',
       addressSubtext: 'Cliquez pour lancer votre GPS vers le moulin',
-      socialLabel: 'Réseaux sociaux',
-      socialSubtext: 'Actualités des récoltes et campagnes de pressage',
-      formTitle: 'Message rapide vers WhatsApp',
-      formSubtitle: 'Remplissez vos coordonnées : le bouton ouvre WhatsApp avec votre message complet prêt à envoyer.',
+      socialLabel: 'Réseaux sociaux & messages privés',
+      socialSubtext: 'Actualités des récoltes et réponses en message privé',
+      formTitle: 'Envoyer une demande par e-mail',
+      formSubtitle: 'Remplissez vos coordonnées : le bouton prépare votre e-mail complet, ou appelez directement le 043 53 17 32.',
       nameLabel: 'Votre nom complet',
       namePlaceholder: 'Ex. Karim Benali',
       contactFieldLabel: 'Votre numéro de téléphone',
       contactFieldPlaceholder: 'Ex. 05XX XX XX XX',
       messageLabel: 'Votre demande',
-      messagePlaceholder: 'Précisez le volume souhaité (1 L, 5 L, gros volume) ou votre besoin de pressage.',
-      submitLabel: 'Envoyer sur WhatsApp',
-      successTitle: 'WhatsApp ouvert avec votre message',
+      messagePlaceholder: 'Précisez le volume souhaité (1 L, 3 L, 5 L, gros volume) ou votre besoin de pressage.',
+      submitLabel: 'Préparer ma demande par e-mail',
+      successTitle: 'Votre demande est prête',
       successBody:
-        'Si la fenêtre WhatsApp ne s’est pas ouverte automatiquement sur votre appareil, cliquez sur le bouton ci-dessous.',
-      successWhatsappCta: 'Ouvrir WhatsApp maintenant',
+        'Si votre messagerie ne s’est pas ouverte automatiquement, appelez directement le moulin ou écrivez-nous sur Instagram.',
+      successCallCta: 'Appeler le 043 53 17 32',
+      successSocialCta: 'Message privé @huilerie_hennane',
     },
     footer: {
       slogan: 'Moulin traditionnel à huile d’olive à Sabra, Tlemcen depuis 1970.',

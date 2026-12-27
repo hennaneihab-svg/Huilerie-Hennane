@@ -1,10 +1,9 @@
 import { lazy, useEffect, useRef } from 'react';
-import { MapPin } from 'lucide-react';
+import { MapPin, Phone } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
 import { useHeroParallax } from '@/hooks/useHeroParallax';
-import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
-import { WhatsAppIcon } from '@/components/Icons';
+import { BUSINESS, type SiteCopy } from '@/data/content';
 
 const GlassButton = lazy(() =>
   import('@/components/liquid-glass/glass-button').then((m) => ({
@@ -46,8 +45,6 @@ export function HeroSection({
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-
-  const whatsappUrl = buildWhatsAppUrl(copy.hero.primaryWhatsappMsg);
 
   return (
     <section
@@ -117,7 +114,7 @@ export function HeroSection({
               </p>
             </Reveal>
 
-            {/* Primary WhatsApp CTA (Official GlassButton + CSS fallback) + Secondary Maps CTA */}
+            {/* Primary Landline Call CTA (Official GlassButton + CSS fallback) + Secondary Maps CTA */}
             <Reveal
               immediate
               staggerIndex={1}
@@ -128,12 +125,10 @@ export function HeroSection({
                 enabled={canUseWebGLGlass}
                 fallback={
                   <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={BUSINESS.phoneHref}
                     className="inline-flex h-12 w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-gold-light/40 bg-gold/95 px-5 text-center text-sm font-semibold text-ink backdrop-blur-md transition-colors duration-300 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto sm:px-7"
                   >
-                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                     <span className="sm:hidden">{copy.hero.primaryCtaShort}</span>
                     <span className="hidden sm:inline">{copy.hero.primaryCta}</span>
                   </a>
@@ -144,11 +139,11 @@ export function HeroSection({
                   material="tinted"
                   size="lg"
                   tempo="quick"
-                  icon={<WhatsAppIcon className="h-4 w-4 shrink-0" />}
+                  icon={<Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} />}
                   iconPosition="start"
                   className="w-full max-w-full bg-gold px-4 text-sm text-ink hover:bg-gold-light sm:w-auto sm:px-6 sm:text-[15px]"
                 >
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={BUSINESS.phoneHref}>
                     <span className="sm:hidden">{copy.hero.primaryCtaShort}</span>
                     <span className="hidden sm:inline">{copy.hero.primaryCta}</span>
                   </a>

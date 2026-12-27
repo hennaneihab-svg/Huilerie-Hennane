@@ -37,7 +37,7 @@ async function prerender() {
     { name: 'Has Offers section', ok: finalHtml.includes('Familles &amp; Particuliers') && finalHtml.includes('Commerçants &amp; Gros volumes') },
     { name: 'Has FAQ section', ok: finalHtml.includes('Comment conserver votre huile') },
     { name: 'Has Sabra/Tlemcen address', ok: finalHtml.includes('Huilerie Hennane — Sabra, Wilaya de Tlemcen, Algérie') && finalHtml.includes('https://share.google/ucyyOxlDXy1H7NOei') && !finalHtml.includes('Rue Sebih Ahmed') && !finalHtml.includes('openstreetmap.org') },
-    { name: 'Has WhatsApp CTA link', ok: finalHtml.includes('https://wa.me/21343531732') },
+    { name: 'Has landline CTA & zero WhatsApp', ok: finalHtml.includes('tel:+21343531732') && !/wa\.me|whatsapp|واتساب/i.test(finalHtml) },
     { name: 'Has JSON-LD LocalBusiness', ok: finalHtml.includes('"@type": "LocalBusiness"') },
     { name: 'Has absolute OG image JPG', ok: finalHtml.includes('https://hennaneihab-svg.github.io/Huilerie-Hennane/assets/images/og-huilerie-hennane.jpg') },
     { name: 'No root-relative /assets/ broken path', ok: !/(?:src|href|url\()=["']?\/assets\//.test(finalHtml) },

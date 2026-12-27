@@ -1,9 +1,9 @@
 import { lazy, type FormEvent, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Clock, ExternalLink, MapPin, Phone, Share2 } from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone, Share2 } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
-import { BUSINESS, buildWhatsAppUrl, type SiteCopy } from '@/data/content';
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/Icons';
+import { BUSINESS, buildMailtoUrl, type SiteCopy } from '@/data/content';
+import { FacebookIcon, InstagramIcon } from '@/components/Icons';
 
 const GlassButton = lazy(() =>
   import('@/components/liquid-glass/glass-button').then((m) => ({
@@ -22,7 +22,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
-  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const [loadMap, setLoadMap] = useState(false);
 
@@ -46,14 +46,13 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formatted = [
-      copy.brandName,
       `Nom : ${name.trim()}`,
       `Téléphone : ${phone.trim()}`,
       `Demande : ${message.trim()}`,
     ].join('\n');
-    const url = buildWhatsAppUrl(formatted);
-    setLastWhatsappUrl(url);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const url = buildMailtoUrl(`Demande ${copy.brandName} — ${name.trim()}`, formatted);
+    setSubmitted(true);
+    window.location.href = url;
   };
 
   return (
@@ -78,13 +77,11 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:col-span-5 lg:justify-end">
             <a
-              href={buildWhatsAppUrl(copy.contact.whatsappDirectMsg)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={BUSINESS.phoneHref}
               className="inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
-              <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span>{copy.contact.whatsappDirectCta}</span>
+              <Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+              <span>{copy.contact.callDirectCta}</span>
             </a>
 
             <GlassSafe
@@ -120,7 +117,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
           </div>
         </Reveal>
 
-        {/* Main Contact Grid: Direct Details + Dark Google Maps Embed (left) / Live WhatsApp Form (right) */}
+        {/* Main Contact Grid: Direct Details + Dark Google Maps Embed (left) / Contact Form (right) */}
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left: Horizontal contact details + dark-styled Google Maps Embed */}
           <Reveal staggerIndex={1} className="space-y-8 lg:col-span-6">
@@ -282,7 +279,7 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
             </div>
           </Reveal>
 
-          {/* Right: Live WhatsApp-connected Contact Form (zero dead form) */}
+          {/* Right: Direct Email & Landline Contact Form (zero dead form) */}
           <Reveal staggerIndex={2} className="rounded-[var(--radius-frame)] border border-hairline-dark bg-olive-deep p-6 sm:p-8 lg:col-span-6">
             <h3 className="font-display text-h3 font-semibold text-linen">
               {copy.contact.formTitle}
@@ -339,27 +336,36 @@ export function ContactSection({ copy, canUseWebGLGlass }: ContactSectionProps) 
                 type="submit"
                 className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <Mail className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                 <span>{copy.contact.submitLabel}</span>
               </button>
             </form>
 
-            {lastWhatsappUrl && (
+            {submitted && (
               <div className="mt-5 rounded-[var(--radius-frame)] border border-gold/40 bg-olive-night/80 p-4">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
                   <div className="text-xs leading-relaxed text-linen/85">
                     <p className="font-semibold text-linen">{copy.contact.successTitle}</p>
                     <p className="mt-1">{copy.contact.successBody}</p>
-                    <a
-                      href={lastWhatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1.5 font-semibold text-gold-light underline underline-offset-4 hover:text-linen"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5" />
-                      <span>{copy.contact.successWhatsappCta}</span>
-                    </a>
+                    <div className="mt-2.5 flex flex-wrap gap-4">
+                      <a
+                        href={BUSINESS.phoneHref}
+                        className="inline-flex items-center gap-1.5 font-semibold text-gold-light underline underline-offset-4 hover:text-linen"
+                      >
+                        <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{copy.contact.successCallCta}</span>
+                      </a>
+                      <a
+                        href={BUSINESS.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-semibold text-gold-light underline underline-offset-4 hover:text-linen"
+                      >
+                        <InstagramIcon className="h-3.5 w-3.5" />
+                        <span>{copy.contact.successSocialCta}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

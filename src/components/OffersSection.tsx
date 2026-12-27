@@ -1,9 +1,8 @@
 import { lazy } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Phone } from 'lucide-react';
 import { GlassSafe } from '@/components/GlassErrorBoundary';
 import { Reveal } from '@/components/Reveal';
-import { buildWhatsAppUrl, type OfferItem, type SiteCopy } from '@/data/content';
-import { WhatsAppIcon } from '@/components/Icons';
+import { BUSINESS, type OfferItem, type SiteCopy } from '@/data/content';
 
 const GlassButton = lazy(() =>
   import('@/components/liquid-glass/glass-button').then((m) => ({
@@ -30,7 +29,6 @@ interface OffersSectionProps {
 export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
   const renderCard = (offer: OfferItem) => {
     const isFeatured = Boolean(offer.featured);
-    const waUrl = buildWhatsAppUrl(offer.whatsappMessage);
 
     return (
       <article
@@ -88,22 +86,20 @@ export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
           </ul>
         </div>
 
-        {/* Official liquid-glass GlassButton WhatsApp CTA on desktop / ultra-fast CSS glass on mobile */}
+        {/* Official liquid-glass GlassButton direct landline CTA on desktop / ultra-fast CSS glass on mobile */}
         <div className="relative z-10 mt-7 pt-2">
           <GlassSafe
             enabled={canUseWebGLGlass}
             fallback={
               <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={BUSINESS.phoneHref}
                 className={`inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                   isFeatured
                     ? 'bg-gold text-ink hover:bg-gold-light'
                     : 'border border-gold-light/60 bg-[#0F140D]/75 text-linen hover:bg-gold hover:text-ink'
                 }`}
               >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                 <span>{offer.ctaLabel}</span>
               </a>
             }
@@ -113,7 +109,7 @@ export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
               material="tinted"
               size="lg"
               tempo="quick"
-              icon={<WhatsAppIcon className="h-4 w-4 shrink-0" />}
+              icon={<Phone className="h-4 w-4 shrink-0" strokeWidth={1.8} />}
               iconPosition="start"
               className={`w-full !px-4 !text-sm ${
                 isFeatured
@@ -121,7 +117,7 @@ export function OffersSection({ copy, canUseWebGLGlass }: OffersSectionProps) {
                   : 'border border-gold-light/55 bg-olive/90 text-linen hover:bg-gold hover:text-ink'
               }`}
             >
-              <a href={waUrl} target="_blank" rel="noopener noreferrer">
+              <a href={BUSINESS.phoneHref}>
                 {offer.ctaLabel}
               </a>
             </GlassButton>
