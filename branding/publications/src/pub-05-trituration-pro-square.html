@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px; height: 1080px; overflow: hidden;
+        background: #131C11; color: #F7F4EE;
+        font-family: 'Outfit', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        position: relative; width: 1080px; height: 1080px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      /* Top Harvest Photo Banner */
+      .banner {
+        position: relative; width: 100%; height: 266px; overflow: hidden;
+        border-bottom: 4px solid #D8AC52;
+      }
+      .banner-img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; object-fit: cover; object-position: center 48%;
+        filter: brightness(0.90) contrast(1.06) saturate(1.16);
+      }
+      .banner-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(18,28,15,0.88) 0%, rgba(18,28,15,0.52) 55%, rgba(18,28,15,0.74) 100%);
+      }
+      .banner-inner {
+        position: relative; z-index: 3; height: 100%; padding: 0 54px;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .brand-l { display: flex; align-items: center; gap: 18px; }
+      .logo { height: 64px; width: auto; }
+      .bl-title { font-size: 20px; font-weight: 800; letter-spacing: 0.2em; color: #E8C067; }
+      .bl-sub { font-size: 16px; font-weight: 600; color: #F7F4EE; margin-top: 3px; }
+      .gold-badge {
+        background: #E8C067; color: #121810; border-radius: 999px;
+        padding: 12px 26px; display: inline-flex; align-items: center; gap: 10px;
+        font-size: 16px; font-weight: 800; letter-spacing: 0.08em;
+      }
+      .gb-ar { font-family: 'Cairo', sans-serif; font-size: 18px; letter-spacing: 0; }
+
+      /* Center 50/50 High-Contrast Split */
+      .split { display: grid; grid-template-columns: 540px 540px; height: 622px; }
+      .col-left {
+        background: #EFE9DD; color: #1A2617; padding: 42px 44px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .col-right {
+        background: #21311E; color: #FBF7EE; padding: 42px 44px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .tag {
+        display: inline-block; align-self: flex-start;
+        font-size: 15px; font-weight: 800; letter-spacing: 0.18em;
+        padding-bottom: 8px;
+      }
+      .col-left .tag { color: #8A6318; border-bottom: 2px solid #C89B3C; }
+      .col-right .tag { color: #E8C067; border-bottom: 2px solid #E8C067; }
+      .big-vol {
+        margin-top: 18px; font-size: 54px; font-weight: 800; line-height: 1.0; color: #1A2617;
+      }
+      .ar-h-left {
+        margin-top: 8px; font-family: 'Cairo', sans-serif;
+        font-size: 32px; font-weight: 800; letter-spacing: 0; color: #8A6318; text-align: right;
+      }
+      .fr-h-left {
+        margin-top: 8px; font-family: 'Playfair Display', Georgia, serif;
+        font-size: 25px; font-weight: 700; color: #243520;
+      }
+      .ar-h-right {
+        margin-top: 16px; font-family: 'Amiri', serif;
+        font-size: 52px; font-weight: 700; line-height: 1.15; letter-spacing: 0; color: #FBF7EE; text-align: right;
+      }
+      .fr-h-right {
+        margin-top: 8px; font-family: 'Playfair Display', Georgia, serif;
+        font-size: 26px; font-weight: 700; color: #E8C067;
+      }
+      .list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+      .list li {
+        padding-left: 16px; font-size: 19px; font-weight: 600; line-height: 1.34;
+      }
+      .col-left .list li { border-left: 3px solid #B88A2E; color: #243520; }
+      .col-right .list li { border-left: 3px solid #E8C067; color: #ECE8DF; }
+      .ar-sub { display: block; font-family: 'Cairo', sans-serif; font-size: 18px; letter-spacing: 0; font-weight: 700; margin-top: 2px; }
+      .col-left .ar-sub { color: #8A6318; }
+      .col-right .ar-sub { color: #E8C067; }
+
+      /* Bottom Full-Width CTA Bar */
+      .footer {
+        height: 192px; background: #131C11;
+        border-top: 2px solid #D8AC52;
+        padding: 0 54px;
+        display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      }
+      .foot-copy { display: flex; flex-direction: column; gap: 4px; }
+      .fc-fr { font-size: 22px; font-weight: 600; color: #F7F4EE; }
+      .fc-ar { font-family: 'Cairo', sans-serif; font-size: 23px; font-weight: 700; letter-spacing: 0; color: #E8C067; }
+      .fc-meta { font-size: 17px; color: #B8C4B2; margin-top: 4px; }
+      .wa-pill {
+        height: 92px; padding: 0 34px; border-radius: 999px;
+        background: linear-gradient(135deg, #F0C96A 0%, #C89430 100%);
+        color: #121810;
+        display: inline-flex; align-items: center; gap: 16px; flex-shrink: 0;
+        box-shadow: 0 12px 30px rgba(216,172,82,0.34);
+      }
+      .wa-stack { display: flex; flex-direction: column; align-items: flex-start; }
+      .wa-k { font-size: 14px; font-weight: 800; letter-spacing: 0.1em; }
+      .wa-num { font-size: 36px; font-weight: 800; line-height: 1.02; font-variant-numeric: tabular-nums; }
+      .ltr { direction: ltr; unicode-bidi: isolate; }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <header class="banner">
+        <img id="img-harvest" class="banner-img" alt="Récolte d'olives à Sabra, Tlemcen" />
+        <div class="banner-scrim"></div>
+        <div class="banner-inner">
+          <div class="brand-l">
+            <img id="img-logo" class="logo" alt="Huilerie Hennane" />
+            <div>
+              <div class="bl-title">HUILERIE HENNANE · <span style="font-family:'Cairo',sans-serif;letter-spacing:0">معصرة هنان</span></div>
+              <div class="bl-sub">MOULIN TRADITIONNEL À SABRA, TLEMCEN DEPUIS 1970</div>
+            </div>
+          </div>
+          <div class="gold-badge">
+            <span>PRO &amp; OLÉICULTEURS</span>
+            <span>·</span>
+            <span class="gb-ar" dir="rtl" lang="ar">للتجار والفلاحين</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="split">
+        <article class="col-left">
+          <div>
+            <span class="tag">01 · COMMERÇANTS &amp; GROS</span>
+            <div class="big-vol ltr">20 L – 100 L+</div>
+            <h2 class="ar-h-left" dir="rtl" lang="ar">التجار والكميات الكبيرة</h2>
+            <p class="fr-h-left">Épiceries, restaurants &amp; revendeurs</p>
+          </div>
+          <ul class="list">
+            <li>Tarifs dégressifs direct moulin<span class="ar-sub" dir="rtl" lang="ar">أسعار تفضيلية مباشرة من المعصرة</span></li>
+            <li>Huile vierge 100 % naturelle, lot homogène<span class="ar-sub" dir="rtl" lang="ar">زيت بكر صافي بجودة ثابتة</span></li>
+            <li>Retrait rapide &amp; approvisionnement suivi<span class="ar-sub" dir="rtl" lang="ar">تزويد منتظم طيلة الموسم</span></li>
+          </ul>
+        </article>
+
+        <article class="col-right">
+          <div>
+            <span class="tag">02 · OLÉICULTEURS</span>
+            <h2 class="ar-h-right" dir="rtl" lang="ar">عصر الزيتون<br />للفلاحين</h2>
+            <p class="fr-h-right">Trituration à façon à Sabra</p>
+          </div>
+          <ul class="list">
+            <li>Meule en pierre &amp; presse à scourtins<span class="ar-sub" dir="rtl" lang="ar">رحى حجرية ومكبس تقليدي بالشوامي</span></li>
+            <li>Extraction à froid sans eau chaude<span class="ar-sub" dir="rtl" lang="ar">عصر على البارد دون إضافات</span></li>
+            <li>Transparence totale sur le rendement<span class="ar-sub" dir="rtl" lang="ar">شفافية تامة في المردود</span></li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div class="foot-copy">
+          <span class="fc-fr">Réservez votre pressage ou demandez le tarif gros</span>
+          <span class="fc-ar" dir="rtl" lang="ar">احجز موعد العصر أو اطلب تسعيرة الجملة</span>
+          <span class="fc-meta">Sabra, Wilaya de Tlemcen · Sam–Jeu 08h–18h · <span class="ltr">@huilerie_hennane</span></span>
+        </div>
+        <div class="wa-pill">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
+          </svg>
+          <div class="wa-stack">
+            <span class="wa-k">WHATSAPP · واتساب</span>
+            <span class="wa-num ltr">043 53 17 32</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      window.setAssets = (a) => {
+        document.getElementById('img-logo').src = a.logoWhite;
+        document.getElementById('img-harvest').src = a.harvest;
+      };
+    </script>
+  </body>
+</html>

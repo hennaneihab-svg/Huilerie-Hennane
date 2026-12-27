@@ -15,15 +15,23 @@ function toDataUri(filePath) {
 
 const assets = {
   logoWhite: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'logo-h-white.png')),
+  logoDark: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'logo-h-dark.png')),
   bottles: toDataUri(path.join(REPO_ROOT, 'public', 'assets', 'images', 'hero-bottles.webp')),
+  // Validated vibrant sunlit Nano Banana photography (independently audited 8-9/10)
+  pour: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-oil-pour-sunlit.jpg')),
+  harvest: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-harvest-sunlit.jpg')),
+  table: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'nb-table-terroir-sunlit.jpg')),
   oil: toDataUri(path.join(REPO_ROOT, 'public', 'images', 'offers-oil-bg.webp')),
   mill: toDataUri(path.join(REPO_ROOT, 'branding', 'assets', 'mill-patriarch-04s.jpg')),
 };
 
 const jobs = [
-  { html: 'poster-01-heritage-feed.html', out: 'poster-01-heritage-feed.png', width: 1080, height: 1350 },
-  { html: 'poster-02-offres-story.html', out: 'poster-02-offres-story.png', width: 1080, height: 1920 },
-  { html: 'poster-03-moulin-ad.html', out: 'poster-03-moulin-ad.png', width: 1080, height: 1080 },
+  { html: 'pub-01-recolte-feed.html', out: 'pub-01-recolte-feed.png', width: 1080, height: 1350 },
+  { html: 'pub-02-editorial-cream-feed.html', out: 'pub-02-editorial-cream-feed.png', width: 1080, height: 1350 },
+  { html: 'pub-03-offres-story.html', out: 'pub-03-offres-story.png', width: 1080, height: 1920 },
+  { html: 'pub-04-savoir-faire-square.html', out: 'pub-04-savoir-faire-square.png', width: 1080, height: 1080 },
+  { html: 'pub-05-trituration-pro-square.html', out: 'pub-05-trituration-pro-square.png', width: 1080, height: 1080 },
+  { html: 'pub-06-table-terroir-feed.html', out: 'pub-06-table-terroir-feed.png', width: 1080, height: 1350 },
 ];
 
 const browser = await chromium.launch({
@@ -32,13 +40,9 @@ const browser = await chromium.launch({
 });
 
 for (const job of jobs) {
-  const ctx = await browser.newContext({
-    viewport: { width: job.width, height: job.height },
-    deviceScaleFactor: 1,
-  });
+  const ctx = await browser.newContext({ viewport: { width: job.width, height: job.height }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  const htmlPath = path.join(__dirname, 'src', job.html);
-  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle', timeout: 30000 });
+  await page.goto(pathToFileURL(path.join(__dirname, 'src', job.html)).href, { waitUntil: 'networkidle', timeout: 30000 });
   await page.evaluate(async (a) => {
     window.setAssets(a);
     await document.fonts.ready;
@@ -49,11 +53,9 @@ for (const job of jobs) {
     );
   }, assets);
   await page.waitForTimeout(300);
-
   const outPath = path.join(__dirname, job.out);
   await page.screenshot({ path: outPath, type: 'png' });
-  const kb = (fs.statSync(outPath).size / 1024).toFixed(1);
-  console.log(`Rendered ${job.out} (${job.width}x${job.height}, ${kb} KB)`);
+  console.log(`Rendered ${job.out} (${job.width}x${job.height}, ${(fs.statSync(outPath).size / 1024).toFixed(1)} KB)`);
   await ctx.close();
 }
 
