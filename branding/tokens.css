@@ -1,0 +1,24 @@
+/* Huilerie Hennane — Official Branding Tokens (1:1 synced with website) */
+:root {
+  --hh-olive-night: #121810;
+  --hh-olive-void: #0C100B;
+  --hh-olive-deep: #1B2718;
+  --hh-olive: #2D3E29;
+
+  --hh-linen: #F7F4EE;
+  --hh-sand: #EFE9DD;
+  --hh-sand-muted: #DCD4C4;
+
+  --hh-gold: #B88A2E;
+  --hh-gold-light: #D8AC52;
+  --hh-gold-cta-start: #DFB55B;
+  --hh-gold-cta-end: #B88A2E;
+
+  --hh-hairline-gold: rgba(216, 172, 82, 0.28);
+  --hh-hairline-linen: rgba(247, 244, 238, 0.14);
+
+  --hh-font-display-fr: "Fraunces", Georgia, serif;
+  --hh-font-sans-fr: "Plus Jakarta Sans", system-ui, sans-serif;
+  --hh-font-display-ar: "Amiri", "Traditional Arabic", serif;
+  --hh-font-sans-ar: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
